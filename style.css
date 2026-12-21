@@ -25,3 +25,38 @@ button.secondary, .button.secondary { background: transparent; color: var(--acce
 details { margin-top: .5rem; }
 summary { cursor: pointer; color: var(--accent); }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* Notes: one continuous document with colour-coded boxes */
+:root { --def: #1565c0; --formula: #2e7d32; --analogy: #b7791f; --warn: #c62828; --sum: #6a1b9a; --tip: #00838f; --mark: #fff3a3; }
+@media (prefers-color-scheme: dark) {
+  :root { --def: #64b5f6; --formula: #81c784; --analogy: #ffd54f; --warn: #ef9a9a; --sum: #ce93d8; --tip: #80deea; --mark: #5c4f00; }
+}
+.toc ol { margin: .4rem 0 0; padding-left: 1.4rem; }
+.toc a { text-decoration: none; }
+.key { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .8rem; margin: .5rem 0; }
+.key .box { margin: 0; padding: .15rem .6rem; }
+.key .box::before { display: none; }
+.notes { padding: 1.25rem 1.5rem; }
+@media (max-width: 600px) { .notes { padding: 1rem .9rem; } }
+.notes section + section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.notes h2 { margin-top: 0; display: flex; align-items: center; gap: .6rem; }
+.notes h3 { margin: 1.6rem 0 .5rem; font-size: 1.08rem; }
+.num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1rem; }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius: 3px; }
+.box { --c: var(--accent); border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); border-radius: 8px; padding: .6rem .9rem; margin: 1rem 0; }
+.box::before { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin-bottom: .2rem; }
+.box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+.box.def { --c: var(--def); } .box.def::before { content: "Pojem"; }
+.box.formula { --c: var(--formula); } .box.formula::before { content: "Vzorec"; }
+.box.analogy { --c: var(--analogy); } .box.analogy::before { content: "Představ si"; }
+.box.warn { --c: var(--warn); } .box.warn::before { content: "Pozor"; }
+.box.sum { --c: var(--sum); } .box.sum::before { content: "Shrnutí"; }
+.box.tip { --c: var(--tip); } .box.tip::before { content: "Tip"; }
+.box.formula .katex-display { font-size: 1.15em; margin: .4rem 0; }
+.legend { list-style: none; padding: .5rem 0 0; margin: 0; border-top: 1px dashed color-mix(in srgb, var(--c) 40%, transparent); font-size: .93rem; }
+.legend li { padding: .1rem 0; }
+.flow { font-size: 1.05rem; }
+.flow span { color: var(--sum); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
+.notes section, #priklady { scroll-margin-top: 4.5rem; }

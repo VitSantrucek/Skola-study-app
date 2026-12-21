@@ -56,11 +56,26 @@ function topicView(subject, topic, onlyFailed) {
     const list = problemsOf(topic).filter(p => progress[p.id] === 'fail');
     return head + (list.length ? list.map(problemView).join('') : '<p class="card">Žádné chybné příklady. 🎉</p>');
   }
-  return head + topic.sections.map(s => `
-    <h2>${esc(s.title)}</h2>
-    <div class="card">${s.body}</div>
+  // In-page links use data-goto, because the hash is taken by the router.
+  const toc = topic.sections.map((s, i) => `<li><a href="" data-goto="sec-${i}">${esc(s.title)}</a></li>`).join('')
+    + '<li><a href="" data-goto="priklady"><b>Příklady</b></a></li>';
+  return head + `
+    <nav class="card toc"><b>Obsah</b><ol>${toc}</ol></nav>
+    <p class="key"><span class="box def">pojem</span><span class="box formula">vzorec</span><span class="box analogy">představ si</span><span class="box warn">pozor</span><span class="box sum">shrnutí</span><span class="box tip">tip</span></p>
+    <article class="card notes">${topic.sections.map((s, i) => `
+      <section id="sec-${i}"><h2><span class="num">${i + 1}</span>${esc(s.title)}</h2>${s.body}</section>`).join('')}
+    </article>
+    <h2 id="priklady">Příklady</h2>` + topic.sections.map(s => `
+    <h3>${esc(s.title)}</h3>
     ${s.problems.map(problemView).join('')}`).join('');
 }
+
+app.addEventListener('click', e => {
+  const id = e.target.closest('[data-goto]')?.dataset.goto;
+  if (!id) return;
+  e.preventDefault();
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+});
 
 function problemView(p) {
   const st = progress[p.id] || '';

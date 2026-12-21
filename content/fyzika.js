@@ -14,14 +14,61 @@ export default {
         {
           title: 'Částicová stavba látek, látkové množství',
           body: p`
-<p>Látky se skládají z částic (atomů, molekul, iontů), které se <b>neustále neuspořádaně pohybují</b> (difuze, Brownův pohyb) a <b>působí na sebe silami</b> – na malé vzdálenosti odpudivými, na větší přitažlivými.</p>
-<ul>
-  <li><b>Atomová hmotnostní konstanta:</b> $m_u = 1{,}66\cdot10^{-27}\ \mathrm{kg}$ (1/12 hmotnosti atomu uhlíku ¹²C).</li>
-  <li><b>Relativní atomová / molekulová hmotnost:</b> $A_r = \dfrac{m_a}{m_u}$, $M_r = \dfrac{m_m}{m_u}$ (bez jednotky, najdeš v tabulkách). Hmotnost jedné molekuly: $m_0 = M_r\, m_u$.</li>
-  <li><b>Látkové množství:</b> $n = \dfrac{N}{N_A}$ [mol], kde $N_A = 6{,}022\cdot10^{23}\ \mathrm{mol^{-1}}$ je Avogadrova konstanta.</li>
-  <li><b>Molární hmotnost:</b> $M_m = \dfrac{m}{n}$, číselně $M_m = M_r\ \mathrm{g\cdot mol^{-1}}$ (voda: $M_r = 18$, $M_m = 18\ \mathrm{g/mol} = 0{,}018\ \mathrm{kg/mol}$).</li>
+<p>Všechno kolem tebe – vzduch, voda, lavice – je složené z <mark>nepředstavitelně malých částic</mark> (atomů, molekul, iontů). Molekulová fyzika vysvětluje vlastnosti látek (tlak, teplotu, roztažnost…) právě pomocí chování těchto částic.</p>
+
+<div class="box def">
+<p><b>Tři základní poznatky kinetické teorie látek:</b></p>
+<ol>
+  <li>Látky se skládají z <mark>částic</mark> (atomů, molekul, iontů).</li>
+  <li>Částice se <mark>neustále a neuspořádaně pohybují</mark> – důkazem je <b>difuze</b> (vůně se rozšíří po místnosti) a <b>Brownův pohyb</b> (pylové zrnko ve vodě se trhaně pohybuje).</li>
+  <li>Částice na sebe <mark>působí silami</mark> – na velmi malé vzdálenosti se odpuzují, na trochu větší přitahují.</li>
+</ol>
+</div>
+
+<div class="box analogy">
+<p><b>Brownův pohyb</b> si představ jako velký nafukovací míč na koncertě nad davem. Míč nevidí jednotlivé lidi, ale protože do něj náhodně strkají ze všech stran, cuká sebou sem a tam. Pylové zrnko je ten míč, molekuly vody jsou dav.</p>
+</div>
+
+<h3>Jak vážit něco tak malého?</h3>
+<p>Atomy jsou tak lehké, že vážit je v kilogramech je nepraktické. Proto si zvolíme malé „závaží“ – <mark>atomovou hmotnostní konstantu</mark> $m_u$ (1/12 hmotnosti atomu uhlíku ¹²C) – a hmotnost každé částice vyjádříme jako „kolikrát je těžší než $m_u$“. To číslo je <b>relativní atomová hmotnost</b> $A_r$ (resp. <b>relativní molekulová</b> $M_r$ – sečteš $A_r$ všech atomů v molekule). Najdeš ho v tabulkách a nemá jednotku.</p>
+
+<div class="box formula">
+$$m_0 = M_r \cdot m_u$$
+<ul class="legend">
+  <li>$m_0$ – hmotnost jedné molekuly [kg]</li>
+  <li>$M_r$ – relativní molekulová hmotnost (např. $\mathrm{H_2O}$: $2\cdot1 + 16 = 18$)</li>
+  <li>$m_u = 1{,}66\cdot10^{-27}\ \mathrm{kg}$</li>
 </ul>
-<p><b>Postup:</b> hmotnost → $n = m/M_m$ → počet částic $N = n N_A$. Pozor na gramy vs. kilogramy!</p>`,
+</div>
+
+<h3>Mol – „balení“ částic</h3>
+<p>Počítat částice po jedné nejde – v doušku vody jich jsou triliardy. Proto je počítáme po <mark>balíkách</mark>. Jeden takový balík je <b>mol</b> a obsahuje vždy stejný počet částic – <b>Avogadrovu konstantu</b> $N_A$.</p>
+
+<div class="box analogy">
+<p>Vajíčka kupuješ po <b>tuctech</b> (12 kusů), papír po <b>balících</b> (500 listů). Částice „kupuješ“ po <b>molech</b>: 1 mol = $6{,}022\cdot10^{23}$ kusů. Je jedno, jestli jde o atomy hliníku nebo molekuly vody – stejně jako tucet je vždy 12, ať jde o vejce nebo rohlíky.</p>
+</div>
+
+<div class="box formula">
+$$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
+<ul class="legend">
+  <li>$n$ – látkové množství [mol] („kolik balíků“)</li>
+  <li>$N$ – počet částic</li>
+  <li>$N_A = 6{,}022\cdot10^{23}\ \mathrm{mol^{-1}}$ – Avogadrova konstanta („kolik kusů v balíku“)</li>
+  <li>$M_m$ – molární hmotnost [kg/mol] („kolik váží jeden balík“)</li>
+  <li>$m$ – hmotnost látky [kg]</li>
+</ul>
+</div>
+
+<p>Šikovná věc: <mark>molární hmotnost v g/mol má stejné číslo jako $M_r$</mark>. Voda má $M_r = 18$, takže 1 mol vody váží 18 g.</p>
+
+<div class="box warn">
+<p><b>Pozor na gramy a kilogramy!</b> $M_m = 18\ \mathrm{g/mol} = 0{,}018\ \mathrm{kg/mol}$. Když dosazuješ do vzorce, kde je zbytek v SI (třeba rychlost molekul), musí být $M_m$ v <b>kg/mol</b>. Když jen počítáš $n = m/M_m$, stačí, aby $m$ a $M_m$ byly ve „stejných gramech“.</p>
+</div>
+
+<div class="box sum">
+<p><b>Postup u většiny příkladů:</b></p>
+<p class="flow">hmotnost $m$ &nbsp;→&nbsp; <span>÷ $M_m$</span> &nbsp;→&nbsp; látkové množství $n$ &nbsp;→&nbsp; <span>· $N_A$</span> &nbsp;→&nbsp; počet částic $N$</p>
+</div>`,
           problems: [
             {
               id: 'mol-1',
@@ -56,14 +103,81 @@ export default {
         {
           title: 'Ideální plyn, teplota a rychlost molekul',
           body: p`
-<p><b>Ideální plyn:</b> rozměry molekul zanedbáváme, molekuly na sebe nepůsobí (kromě srážek), srážky jsou dokonale pružné. Skutečné plyny se tak chovají za nízkých tlaků a vysokých teplot.</p>
-<ul>
-  <li><b>Termodynamická teplota:</b> $T = t + 273{,}15$ [K], kde $t$ je ve °C. Rozdíl 1 K = rozdíl 1 °C.</li>
-  <li><b>Střední kinetická energie molekuly:</b> $\bar E_k = \dfrac{3}{2} k T$, $k = 1{,}38\cdot10^{-23}\ \mathrm{J/K}$ (Boltzmannova konstanta). Závisí jen na teplotě!</li>
-  <li><b>Střední kvadratická rychlost:</b> $v_k = \sqrt{\dfrac{3kT}{m_0}} = \sqrt{\dfrac{3RT}{M_m}}$, $R = k N_A = 8{,}31\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$.</li>
-  <li><b>Tlak plynu:</b> $p = \dfrac{1}{3} \dfrac{N}{V} m_0 v_k^2$.</li>
+<p>Plyny jsou nejjednodušší skupenství: molekuly jsou daleko od sebe a skoro na sebe nepůsobí. Proto si fyzika vytvořila zjednodušený <mark>model ideálního plynu</mark>, se kterým se dá snadno počítat.</p>
+
+<div class="box def">
+<p><b>Ideální plyn</b> splňuje tři předpoklady:</p>
+<ol>
+  <li>Rozměry molekul jsou <mark>zanedbatelné</mark> vzhledem k jejich vzdálenostem.</li>
+  <li>Molekuly na sebe <mark>nepůsobí silami</mark> (kromě okamžiku srážky).</li>
+  <li>Srážky molekul mezi sebou i se stěnou jsou <mark>dokonale pružné</mark> (neztrácí se energie).</li>
+</ol>
+<p>Skutečné plyny se tak chovají při <b>nízkém tlaku a vysoké teplotě</b>.</p>
+</div>
+
+<div class="box analogy">
+<p>Představ si pár kulečníkových koulí v obrovské tělocvičně. Koule jsou proti tělocvičně maličké, nijak se nepřitahují a když se srazí, odrazí se bez ztráty rychlosti. Takhle „vypadá“ ideální plyn.</p>
+</div>
+
+<h3>Co je vlastně teplota?</h3>
+<p>Teplota je <mark>míra toho, jak rychle se molekuly průměrně pohybují</mark>. Čím je plyn teplejší, tím rychleji molekuly lítají a tím větší mají kinetickou energii. Když by se pohyb (podle klasické fyziky) úplně zastavil, je to nejnižší možná teplota – <b>absolutní nula</b>. Odtud začíná <b>termodynamická teplota</b> v kelvinech.</p>
+
+<div class="box formula">
+$$T = t + 273{,}15$$
+<ul class="legend">
+  <li>$T$ – termodynamická teplota [K]</li>
+  <li>$t$ – Celsiova teplota [°C]</li>
+  <li>Změna o 1 K je totéž co změna o 1 °C, liší se jen „nula“.</li>
 </ul>
-<p><b>Pozor:</b> do $v_k = \sqrt{3RT/M_m}$ dosazuj $M_m$ v <b>kg/mol</b> a $T$ v <b>kelvinech</b>.</p>`,
+</div>
+
+<div class="box formula">
+$$\bar E_k = \frac{3}{2}\,kT$$
+<ul class="legend">
+  <li>$\bar E_k$ – střední (průměrná) kinetická energie jedné molekuly [J]</li>
+  <li>$k = 1{,}38\cdot10^{-23}\ \mathrm{J/K}$ – Boltzmannova konstanta</li>
+</ul>
+</div>
+
+<p>Důležité: energie závisí <mark>jen na teplotě</mark>, ne na druhu plynu. Při stejné teplotě má molekula vodíku i kyslíku stejnou průměrnou energii.</p>
+
+<div class="box analogy">
+<p>Pingpongový a bowlingový míček se stejnou energií: pingpongový (lehký vodík) musí letět mnohem rychleji než bowlingový (těžký kyslík). Proto mají <b>lehké molekuly při stejné teplotě větší rychlost</b>.</p>
+</div>
+
+<h3>Rychlost molekul</h3>
+<p>Molekuly nemají všechny stejnou rychlost. Používáme proto <b>střední kvadratickou rychlost</b> $v_k$ – rychlosti umocníme, zprůměrujeme a odmocníme. Odvodíš ji z $\frac{1}{2}m_0v_k^2 = \frac{3}{2}kT$:</p>
+
+<div class="box formula">
+$$v_k = \sqrt{\frac{3kT}{m_0}} = \sqrt{\frac{3RT}{M_m}}$$
+<ul class="legend">
+  <li>$v_k$ – střední kvadratická rychlost [m/s]</li>
+  <li>$R = k\,N_A = 8{,}31\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$ – molární plynová konstanta</li>
+  <li>$M_m$ – molární hmotnost v <b>kg/mol</b></li>
+</ul>
+</div>
+
+<h3>Odkud se bere tlak?</h3>
+<p>Molekuly neustále narážejí do stěn nádoby a každý náraz do stěny trochu „strčí“. Těch nárazů je obrovské množství, takže je cítíme jako stálou sílu na plochu – <mark>tlak</mark>.</p>
+
+<div class="box analogy">
+<p>Déšť na deštníku: čím víc kapek a čím rychleji padají, tím víc deštník tlačí dolů. Stejně tak tlak plynu roste, když je v nádobě víc molekul ($N/V$) nebo když jsou rychlejší ($v_k$).</p>
+</div>
+
+<div class="box formula">
+$$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
+<ul class="legend">
+  <li>$p$ – tlak [Pa], $N/V$ – počet molekul v 1 m³</li>
+</ul>
+</div>
+
+<div class="box warn">
+<p><b>Častá chyba:</b> do $v_k = \sqrt{3RT/M_m}$ dosadit teplotu ve °C nebo $M_m$ v g/mol. Vždy <b>kelviny</b> a <b>kg/mol</b> (dusík: $0{,}028\ \mathrm{kg/mol}$, ne 28).</p>
+</div>
+
+<div class="box sum">
+<p><b>Shrnutí:</b> teplota = průměrná energie molekul ($\bar E_k = \frac32 kT$). Při stejné teplotě mají všechny plyny stejnou energii molekul, ale lehčí molekuly jsou rychlejší. Tlak = nárazy molekul na stěny.</p>
+</div>`,
           problems: [
             {
               id: 'mol-5',
@@ -98,15 +212,70 @@ export default {
         {
           title: 'Stavová rovnice ideálního plynu',
           body: p`
-<p>Stav plynu popisují <b>stavové veličiny</b> $p$, $V$, $T$ (a $n$ nebo $N$). Vztah mezi nimi:</p>
-<p>$$pV = nRT$$ $$pV = NkT$$ $$pV = \frac{m}{M_m}RT$$</p>
-<p>Pro plyn <b>stálé hmotnosti</b> (nic neuniká ani nepřibývá):</p>
-<p>$$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$</p>
+<p>Stav plynu popisují čtyři <mark>stavové veličiny</mark>: tlak $p$, objem $V$, teplota $T$ a množství plynu ($n$ nebo $N$). Nejsou na sobě nezávislé – svazuje je jedna rovnice. <mark>Když znáš tři, dopočítáš čtvrtou.</mark></p>
+
+<div class="box formula">
+$$pV = nRT$$
+<ul class="legend">
+  <li>$p$ – tlak [Pa]</li>
+  <li>$V$ – objem [m³]</li>
+  <li>$n$ – látkové množství [mol]</li>
+  <li>$R = 8{,}31\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}$</li>
+  <li>$T$ – teplota [K]</li>
+</ul>
+</div>
+
+<p>Stejná rovnice v dalších tvarech – vyber ten, který sedí k zadání:</p>
+
+<div class="box formula">
+$$pV = NkT$$ $$pV = \frac{m}{M_m}\,RT$$
+<ul class="legend">
+  <li>Znáš <b>počet molekul</b> $N$ → první tvar (s $k$).</li>
+  <li>Znáš <b>hmotnost</b> $m$ → druhý tvar (protože $n = m/M_m$).</li>
+</ul>
+</div>
+
+<h3>Jak tomu rozumět</h3>
 <ul>
-  <li>Jednotky SI: $p$ v Pa, $V$ v m³ ($1\ \mathrm{l} = 1\ \mathrm{dm^3} = 10^{-3}\ \mathrm{m^3}$), $T$ v K.</li>
-  <li>Normální podmínky: $p_n = 101\,325\ \mathrm{Pa}$, $T_n = 273{,}15\ \mathrm{K}$; 1 mol plynu pak zaujímá asi 22,4 l.</li>
-  <li>V rovnici $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$ se jednotky $p$ a $V$ zkrátí (stačí stejné na obou stranách), ale <b>teplota musí být v kelvinech</b>.</li>
-</ul>`,
+  <li>Dvakrát <b>víc plynu</b> ve stejné nádobě → dvakrát víc nárazů na stěnu → <mark>dvojnásobný tlak</mark>.</li>
+  <li>Dvakrát <b>vyšší teplota</b> (v K!) → molekuly narážejí rychleji a silněji → <mark>dvojnásobný tlak</mark>.</li>
+  <li>Dvakrát <b>větší objem</b> → molekuly se „rozředí“, na stěnu narážejí méně často → <mark>poloviční tlak</mark>.</li>
+</ul>
+
+<div class="box analogy">
+<p>Nafukovací balonek: když do něj přifoukneš (víc $n$), zvětší se. Když ho dáš na topení (vyšší $T$), taky se zvětší. Když ho zmáčkneš (menší $V$), cítíš, že tlačí víc (větší $p$).</p>
+</div>
+
+<h3>Plyn stálé hmotnosti</h3>
+<p>Když z nádoby nic neuniká a nic nepřibývá, je $n$ stálé, a tedy i $\frac{pV}{T} = nR$ je stálé. Porovnáme stav na začátku (1) a na konci (2):</p>
+
+<div class="box formula">
+$$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
+<ul class="legend">
+  <li>Index 1 = počáteční stav, 2 = konečný stav.</li>
+  <li>$p$ a $V$ můžeš nechat v libovolných jednotkách (kPa, litry), jen stejných na obou stranách.</li>
+  <li>$T$ <b>vždy v kelvinech</b>.</li>
+</ul>
+</div>
+
+<div class="box warn">
+<p><b>Proč musí být teplota v kelvinech?</b> Protože 0 °C neznamená „žádný pohyb“. Ohřátí z 10 °C na 20 °C není zdvojnásobení teploty – v kelvinech je to z 283 K na 293 K, tedy jen o 3,5 %.</p>
+<p><b>Převody:</b> 1 l = 1 dm³ = $10^{-3}$ m³ · 1 kPa = $10^3$ Pa · 1 MPa = $10^6$ Pa.</p>
+</div>
+
+<div class="box def">
+<p><b>Normální podmínky:</b> $p_n = 101\,325\ \mathrm{Pa}$, $T_n = 273{,}15\ \mathrm{K}$ (0 °C). Za těchto podmínek zaujímá <mark>1 mol jakéhokoli plynu asi 22,4 l</mark> – zhruba dva kbelíky.</p>
+</div>
+
+<div class="box sum">
+<p><b>Postup řešení:</b></p>
+<ol>
+  <li>Vypiš si zadané veličiny a co hledáš.</li>
+  <li>Převeď na SI (hlavně °C → K, l → m³).</li>
+  <li>Mění se stav plynu stálé hmotnosti? → $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$. Jinak → $pV = nRT$.</li>
+  <li>Vyjádři neznámou, dosaď, zkontroluj jednotku výsledku.</li>
+</ol>
+</div>`,
           problems: [
             {
               id: 'mol-9',
@@ -141,14 +310,76 @@ export default {
         {
           title: 'Děje v ideálním plynu',
           body: p`
-<p>Děje s plynem stálé hmotnosti, kdy se jedna stavová veličina nemění:</p>
-<ul>
-  <li><b>Izotermický</b> ($T$ = konst.) – Boylův–Mariottův zákon: $pV = \text{konst.}$, tj. $p_1V_1 = p_2V_2$. Graf v $pV$ diagramu: izoterma (hyperbola).</li>
-  <li><b>Izobarický</b> ($p$ = konst.) – Gay-Lussacův zákon: $\dfrac{V}{T} = \text{konst.}$, tj. $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$.</li>
-  <li><b>Izochorický</b> ($V$ = konst.) – Charlesův zákon: $\dfrac{p}{T} = \text{konst.}$, tj. $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$.</li>
-  <li><b>Adiabatický</b> (bez výměny tepla s okolím): $pV^\kappa = \text{konst.}$, kde $\kappa = c_p/c_V > 1$ (Poissonův zákon). Při adiabatickém stlačení se plyn zahřívá (vznětový motor, hustilka).</li>
+<p>Často se s plynem něco děje (ohříváme ho, stlačujeme), ale <mark>jedna veličina zůstává stálá</mark>. Rovnice $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$ se pak zjednoduší – stálou veličinu prostě „škrtneš“.</p>
+
+<div class="box tip">
+<p><b>Jak si zapamatovat názvy</b> (z řečtiny, <i>izo</i> = stejný): <b>izo-termický</b> = stejná teplota (termo = teplo), <b>izo-barický</b> = stejný tlak (baros = tíha), <b>izo-chorický</b> = stejný objem (chóros = prostor).</p>
+</div>
+
+<h3>Izotermický děj – $T$ = konst.</h3>
+<div class="box formula">
+$$p_1V_1 = p_2V_2$$
+<ul class="legend">
+  <li><b>Boylův–Mariottův zákon</b>: tlak a objem jsou <mark>nepřímo úměrné</mark>.</li>
+  <li>Graf v $p$–$V$ diagramu: <b>izoterma</b> (hyperbola).</li>
 </ul>
-<p><b>Tip:</b> nejdřív si napiš, co je konstantní, pak vyber zákon. Všechny tři první zákony jsou speciální případy $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$.</p>`,
+</div>
+<div class="box analogy">
+<p>Ucpeš prstem injekční stříkačku a pomalu zatlačíš píst. Když zmenšíš objem na polovinu, tlak vzduchu uvnitř se zdvojnásobí – cítíš, jak píst tlačí zpátky. (Pomalu = teplota stihne zůstat stejná.)</p>
+</div>
+
+<h3>Izobarický děj – $p$ = konst.</h3>
+<div class="box formula">
+$$\frac{V_1}{T_1} = \frac{V_2}{T_2}$$
+<ul class="legend">
+  <li><b>Gay-Lussacův zákon</b>: objem je <mark>přímo úměrný</mark> teplotě.</li>
+  <li>Graf v $V$–$T$ diagramu: přímka procházející počátkem (izobara).</li>
+</ul>
+</div>
+<div class="box analogy">
+<p>Nafouknutý balonek dáš do mrazáku – scvrkne se. Venku na slunci se zase zvětší. Tlak v něm zůstává zhruba stejný (jako okolní vzduch), mění se objem.</p>
+</div>
+
+<h3>Izochorický děj – $V$ = konst.</h3>
+<div class="box formula">
+$$\frac{p_1}{T_1} = \frac{p_2}{T_2}$$
+<ul class="legend">
+  <li><b>Charlesův zákon</b>: tlak je <mark>přímo úměrný</mark> teplotě.</li>
+  <li>Graf v $p$–$T$ diagramu: přímka procházející počátkem (izochora).</li>
+</ul>
+</div>
+<div class="box analogy">
+<p>Sprej nebo pneumatika na slunci: plechovka se roztáhnout nemůže, takže při ohřátí roste tlak. Proto se spreje nesmí házet do ohně – tlak by plechovku roztrhl.</p>
+</div>
+
+<h3>Adiabatický děj – žádná výměna tepla</h3>
+<div class="box formula">
+$$pV^{\kappa} = \text{konst.}$$
+<ul class="legend">
+  <li><b>Poissonův zákon</b>, $\kappa = c_p/c_V > 1$ (Poissonova konstanta, pro vzduch asi 1,4).</li>
+  <li>Nastává, když je děj <b>velmi rychlý</b> nebo je nádoba tepelně izolovaná.</li>
+  <li>Stlačení → plyn se <mark>ohřeje</mark>; rozepnutí → plyn se <mark>ochladí</mark>.</li>
+</ul>
+</div>
+<div class="box analogy">
+<p>Rychle pumpuješ kolo hustilkou – hustilka se zahřeje. Naopak deodorant ze spreje je studený, protože se plyn při vypuštění rychle rozepne a ochladí.</p>
+</div>
+
+<div class="box sum">
+<p><b>Přehled dějů</b></p>
+<table>
+  <tr><th>Děj</th><th>Stálé</th><th>Zákon</th></tr>
+  <tr><td>izotermický</td><td>$T$</td><td>$p_1V_1 = p_2V_2$</td></tr>
+  <tr><td>izobarický</td><td>$p$</td><td>$V_1/T_1 = V_2/T_2$</td></tr>
+  <tr><td>izochorický</td><td>$V$</td><td>$p_1/T_1 = p_2/T_2$</td></tr>
+  <tr><td>adiabatický</td><td>teplo $Q = 0$</td><td>$pV^\kappa$ = konst.</td></tr>
+  <tr><td>obecný</td><td>hmotnost $m$</td><td>$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$</td></tr>
+</table>
+</div>
+
+<div class="box warn">
+<p><b>Nejčastější chyba:</b> dosazovat teplotu ve °C. Ve všech těchto zákonech je teplota v <b>kelvinech</b>. Výsledek pak případně převeď zpátky na °C.</p>
+</div>`,
           problems: [
             {
               id: 'mol-13',
