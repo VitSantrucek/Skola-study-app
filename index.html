@@ -3,22 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#120d0a">
-  <title>Škola – učení</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Michroma&display=swap">
+  <meta name="theme-color" content="#101012">
+  <title>Škola – Molekulová fyzika</title>
+  <link rel="icon" href="assets/book.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('skola-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
 </head>
 <body>
+  <a class="skip" href="#app">Přejít na obsah</a>
   <header>
-    <a href="#/" class="logo">Škola</a>
-    <div id="auth"></div>
+    <div class="wrap bar">
+      <a href="#/" class="logo"><img src="assets/book.svg" width="38" height="38" alt="">Škola</a>
+      <nav id="nav" aria-label="Hlavní navigace"></nav>
+      <div class="tools">
+        <button id="search" class="icon" aria-label="Hledat" title="Hledat (Ctrl+K)" aria-keyshortcuts="Control+k Meta+k"></button>
+        <button id="theme" class="icon"></button>
+        <div id="auth"></div>
+      </div>
+    </div>
   </header>
-  <main id="app"></main>
+  <div id="notice" role="status"></div>
+  <main id="app" tabindex="-1"><noscript>Pro zobrazení učiva zapni v prohlížeči JavaScript.</noscript></main>
+  <dialog aria-label="Hledat v učivu">
+    <form method="dialog">
+      <input type="search" placeholder="Hledat v učivu…" aria-label="Hledat v učivu" autofocus autocomplete="off">
+      <button class="icon" aria-label="Zavřít" type="button"></button>
+    </form>
+    <div id="results"></div>
+  </dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>
