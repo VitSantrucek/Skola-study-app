@@ -1,6 +1,7 @@
 /* Art direction: desert architecture, organic side. Sandstone carved and eroded by wind,
    arched rock niches, dune silhouettes, sand grain texture, soft light falling into recesses.
-   Dark mode = desert night. */
+   Dark mode = desert night. References: Fremen sietches carved in rock, Carlo Scarpa's stepped
+   concrete edges (section dividers), Ammar Khammash and Middle Eastern vernacular stone. */
 :root {
   --fg: #2a2118; --muted: #7a6a57; --bg: #e4d6bf; --card: #efe6d7; --line: #cdb99a;
   --slab: #2a2017; --slab-fg: #efe3cf;
@@ -13,6 +14,7 @@
   --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 210C240 140 430 165 650 205S1090 285 1440 185V320H0Z' fill='%23d8c4a0'/%3E%3Cpath d='M0 265C300 225 520 300 830 258S1250 215 1440 262V320H0Z' fill='%23cdb48c'/%3E%3C/svg%3E");
   --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V8C1180 22 980 4 720 12S240 24 0 6Z' fill='%232a2017'/%3E%3Cpath d='M0 6C240 24 460 20 720 12S1180 22 1440 8' fill='none' stroke='%23c26a24' stroke-width='1.5'/%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --steps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M0 12.5H42V8.5H52V4.5H62V.5H78V4.5H88V8.5H98V12.5H140' fill='none' stroke='%23c4ad89'/%3E%3C/svg%3E");
   --display: "Michroma", "Eurostile", "Arial Black", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -22,6 +24,7 @@
     --accent: #d68a3c; --ok: #9bb66a; --bad: #e07850;
     --def: #8fb0c9; --formula: #d68a3c; --analogy: #b8bf82; --warn: #e07850; --sum: #bf9cc2; --tip: #86bdb5;
     --mark: #5a4220;
+    --steps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M0 12.5H42V8.5H52V4.5H62V.5H78V4.5H88V8.5H98V12.5H140' fill='none' stroke='%234a3b2c'/%3E%3C/svg%3E");
     --shadow: 0 1px 0 rgba(255,220,170,.05) inset, 0 24px 48px -24px rgba(0,0,0,.7);
     --carve: inset 0 2px 8px rgba(0,0,0,.35);
     --sky: radial-gradient(120% 55% at 50% -5%, #2c2218 0%, #110e0b 62%);
@@ -88,8 +91,10 @@ summary { cursor: pointer; color: var(--accent); font-size: .68rem; letter-spaci
 .key .box, .key .box.formula { margin: 0; padding: .25rem .75rem; border: 0; border-radius: 999px; box-shadow: none; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
 .key .box::before { display: none; }
 .notes { padding: 2.25rem 2.25rem; border-radius: 64px 64px 28px 28px; }
-.notes section + section { margin-top: 3.5rem; padding-top: 2.75rem; border-top: 0;
-  background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent) top / 100% 1px no-repeat; }
+/* Section divider: a stepped notch in the middle (after Carlo Scarpa), fading out to the sides */
+.notes section + section { margin-top: 3.5rem; padding-top: 2.75rem;
+  background: var(--steps) top center / 140px 14px no-repeat,
+    linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 42%, transparent 42% 58%, var(--line) 58%, var(--line) 85%, transparent) 0 12px / 100% 1px no-repeat; }
 .notes h2 { margin: 0 0 1.25rem; display: flex; align-items: center; gap: .9rem; }
 .notes h3 { margin: 2rem 0 .6rem; color: var(--fg); }
 /* Section number in an arched niche, lit from above */
