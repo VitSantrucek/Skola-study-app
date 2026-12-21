@@ -10,9 +10,11 @@ export default {
       id: 'molekulova',
       name: 'Molekulová fyzika',
       year: 'sexta',
+      featuredFormula: 'pV = nRT',
       sections: [
         {
-          title: 'Částicová stavba látek, látkové množství',
+          diagram: 'atom',
+          title: 'Částicová stavba látek a látkové množství',
           body: p`
 <p>Všechno kolem tebe – vzduch, voda, lavice – je složené z <mark>nepředstavitelně malých částic</mark> (atomů, molekul, iontů). Molekulová fyzika vysvětluje vlastnosti látek (tlak, teplotu, roztažnost…) právě pomocí chování těchto částic.</p>
 
@@ -32,7 +34,7 @@ export default {
 <h3>Jak vážit něco tak malého?</h3>
 <p>Atomy jsou tak lehké, že vážit je v kilogramech je nepraktické. Proto si zvolíme malé „závaží“ – <mark>atomovou hmotnostní konstantu</mark> $m_u$ (1/12 hmotnosti atomu uhlíku ¹²C) – a hmotnost každé částice vyjádříme jako „kolikrát je těžší než $m_u$“. To číslo je <b>relativní atomová hmotnost</b> $A_r$ (resp. <b>relativní molekulová</b> $M_r$ – sečteš $A_r$ všech atomů v molekule). Najdeš ho v tabulkách a nemá jednotku.</p>
 
-<div class="box formula">
+<div class="box formula" data-name="Hmotnost jedné molekuly">
 $$m_0 = M_r \cdot m_u$$
 <ul class="legend">
   <li>$m_0$ – hmotnost jedné molekuly [kg]</li>
@@ -42,13 +44,13 @@ $$m_0 = M_r \cdot m_u$$
 </div>
 
 <h3>Mol – „balení“ částic</h3>
-<p>Počítat částice po jedné nejde – v doušku vody jich jsou triliardy. Proto je počítáme po <mark>balíkách</mark>. Jeden takový balík je <b>mol</b> a obsahuje vždy stejný počet částic – <b>Avogadrovu konstantu</b> $N_A$.</p>
+<p>Počítat částice po jedné nejde – v doušku vody jich jsou triliardy. Proto je počítáme po <mark>balících</mark>. Jeden takový balík je <b>mol</b> a obsahuje vždy stejný počet částic – <b>Avogadrovu konstantu</b> $N_A$.</p>
 
 <div class="box analogy">
 <p>Vajíčka kupuješ po <b>tuctech</b> (12 kusů), papír po <b>balících</b> (500 listů). Částice „kupuješ“ po <b>molech</b>: 1 mol = $6{,}022\cdot10^{23}$ kusů. Je jedno, jestli jde o atomy hliníku nebo molekuly vody – stejně jako tucet je vždy 12, ať jde o vejce nebo rohlíky.</p>
 </div>
 
-<div class="box formula">
+<div class="box formula" data-name="Látkové množství a molární hmotnost">
 $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
 <ul class="legend">
   <li>$n$ – látkové množství [mol] („kolik balíků“)</li>
@@ -72,6 +74,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
           problems: [
             {
               id: 'mol-1',
+              hint: p`Vyděl hmotnost vody molární hmotností. Počet molů pak vynásob Avogadrovou konstantou $N_A$.`,
               text: p`Kolik molekul je v 1 g vody? ($M_m = 18\ \mathrm{g/mol}$)`,
               unit: '',
               answer: 3.346e22,
@@ -79,6 +82,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
             },
             {
               id: 'mol-2',
+              hint: p`Jeden mol kyslíku váží 32 g. Nejdřív převeď hmotnost kyslíku na gramy.`,
               text: p`Jaké látkové množství kyslíku $\mathrm{O_2}$ je v 0,5 kg kyslíku? ($M_r(\mathrm{O_2}) = 32$)`,
               unit: 'mol',
               answer: 15.625,
@@ -86,6 +90,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
             },
             {
               id: 'mol-3',
+              hint: p`Relativní molekulová hmotnost říká, kolikrát je molekula těžší než $m_u = 1{,}66\cdot10^{-27}\ \mathrm{kg}$.`,
               text: p`Jaká je hmotnost jedné molekuly oxidu uhličitého $\mathrm{CO_2}$? ($M_r = 44$)`,
               unit: 'kg',
               answer: 7.304e-26,
@@ -93,6 +98,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
             },
             {
               id: 'mol-4',
+              hint: p`Začni vztahem $m = \rho V$. Jeden cm³ je $10^{-6}$ m³. Pak převeď hmotnost na gramy a vypočti počet molů.`,
               text: p`Kolik atomů je v 1 cm³ hliníku? ($\rho = 2\,700\ \mathrm{kg/m^3}$, $M_m = 27\ \mathrm{g/mol}$)`,
               unit: '',
               answer: 6.022e22,
@@ -101,6 +107,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
           ],
         },
         {
+          diagram: 'gas',
           title: 'Ideální plyn, teplota a rychlost molekul',
           body: p`
 <p>Plyny jsou nejjednodušší skupenství: molekuly jsou daleko od sebe a skoro na sebe nepůsobí. Proto si fyzika vytvořila zjednodušený <mark>model ideálního plynu</mark>, se kterým se dá snadno počítat.</p>
@@ -116,13 +123,13 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
 </div>
 
 <div class="box analogy">
-<p>Představ si pár kulečníkových koulí v obrovské tělocvičně. Koule jsou proti tělocvičně maličké, nijak se nepřitahují a když se srazí, odrazí se bez ztráty rychlosti. Takhle „vypadá“ ideální plyn.</p>
+<p>Představ si pár kulečníkových koulí v obrovské tělocvičně. Koule jsou proti tělocvičně maličké, nijak se nepřitahují a když se srazí, vymění si energii, ale její celkové množství se nezmění. Takhle „vypadá“ ideální plyn.</p>
 </div>
 
 <h3>Co je vlastně teplota?</h3>
-<p>Teplota je <mark>míra toho, jak rychle se molekuly průměrně pohybují</mark>. Čím je plyn teplejší, tím rychleji molekuly lítají a tím větší mají kinetickou energii. Když by se pohyb (podle klasické fyziky) úplně zastavil, je to nejnižší možná teplota – <b>absolutní nula</b>. Odtud začíná <b>termodynamická teplota</b> v kelvinech.</p>
+<p>Teplota ideálního plynu souvisí s <mark>průměrnou kinetickou energií posuvného pohybu molekul</mark>. Čím je plyn teplejší, tím rychleji molekuly lítají a tím větší mají kinetickou energii. Když by se pohyb (podle klasické fyziky) úplně zastavil, je to nejnižší možná teplota – <b>absolutní nula</b>. Odtud začíná <b>termodynamická teplota</b> v kelvinech.</p>
 
-<div class="box formula">
+<div class="box formula" data-name="Termodynamická teplota">
 $$T = t + 273{,}15$$
 <ul class="legend">
   <li>$T$ – termodynamická teplota [K]</li>
@@ -131,10 +138,10 @@ $$T = t + 273{,}15$$
 </ul>
 </div>
 
-<div class="box formula">
+<div class="box formula" data-name="Střední kinetická energie">
 $$\bar E_k = \frac{3}{2}\,kT$$
 <ul class="legend">
-  <li>$\bar E_k$ – střední (průměrná) kinetická energie jedné molekuly [J]</li>
+  <li>$\bar E_k$ – střední kinetická energie posuvného pohybu jedné molekuly [J]</li>
   <li>$k = 1{,}38\cdot10^{-23}\ \mathrm{J/K}$ – Boltzmannova konstanta</li>
 </ul>
 </div>
@@ -148,7 +155,7 @@ $$\bar E_k = \frac{3}{2}\,kT$$
 <h3>Rychlost molekul</h3>
 <p>Molekuly nemají všechny stejnou rychlost. Používáme proto <b>střední kvadratickou rychlost</b> $v_k$ – rychlosti umocníme, zprůměrujeme a odmocníme. Odvodíš ji z $\frac{1}{2}m_0v_k^2 = \frac{3}{2}kT$:</p>
 
-<div class="box formula">
+<div class="box formula" data-name="Střední kvadratická rychlost">
 $$v_k = \sqrt{\frac{3kT}{m_0}} = \sqrt{\frac{3RT}{M_m}}$$
 <ul class="legend">
   <li>$v_k$ – střední kvadratická rychlost [m/s]</li>
@@ -164,7 +171,7 @@ $$v_k = \sqrt{\frac{3kT}{m_0}} = \sqrt{\frac{3RT}{M_m}}$$
 <p>Déšť na deštníku: čím víc kapek a čím rychleji padají, tím víc deštník tlačí dolů. Stejně tak tlak plynu roste, když je v nádobě víc molekul ($N/V$) nebo když jsou rychlejší ($v_k$).</p>
 </div>
 
-<div class="box formula">
+<div class="box formula" data-name="Tlak ideálního plynu">
 $$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
 <ul class="legend">
   <li>$p$ – tlak [Pa], $N/V$ – počet molekul v 1 m³</li>
@@ -176,32 +183,36 @@ $$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
 </div>
 
 <div class="box sum">
-<p><b>Shrnutí:</b> teplota = průměrná energie molekul ($\bar E_k = \frac32 kT$). Při stejné teplotě mají všechny plyny stejnou energii molekul, ale lehčí molekuly jsou rychlejší. Tlak = nárazy molekul na stěny.</p>
+<p><b>Shrnutí:</b> střední energie posuvného pohybu molekul je přímo úměrná teplotě ($\bar E_k = \frac32 kT$). Při stejné teplotě mají všechny plyny stejnou energii molekul, ale lehčí molekuly jsou rychlejší. Tlak = nárazy molekul na stěny.</p>
 </div>`,
           problems: [
             {
               id: 'mol-5',
-              text: p`Převeďte teplotu $-73\ \mathrm{°C}$ na termodynamickou teplotu.`,
+              hint: p`Nula stupňů Celsia odpovídá 273,15 K. Posuň se od ní o 73 K dolů.`,
+              text: p`Převeď teplotu $-73\ \mathrm{°C}$ na termodynamickou teplotu.`,
               unit: 'K',
               answer: 200.15,
               solution: p`$T = t + 273{,}15 = -73 + 273{,}15 = 200{,}15\ \mathrm{K}$.`,
             },
             {
               id: 'mol-6',
-              text: p`Určete střední kvadratickou rychlost molekul dusíku $\mathrm{N_2}$ při teplotě 300 K. ($M_m = 28\ \mathrm{g/mol}$)`,
+              hint: p`Převeď molární hmotnost na kg/mol a použij $v_k = \sqrt{3RT/M_m}$.`,
+              text: p`Urči střední kvadratickou rychlost molekul dusíku $\mathrm{N_2}$ při teplotě 300 K. ($M_m = 28\ \mathrm{g/mol}$)`,
               unit: 'm/s',
               answer: 516.8,
               solution: p`$v_k = \sqrt{\dfrac{3RT}{M_m}} = \sqrt{\dfrac{3 \cdot 8{,}31 \cdot 300}{0{,}028}}\ \mathrm{m/s} \approx 517\ \mathrm{m/s}$.`,
             },
             {
               id: 'mol-7',
-              text: p`Jaká je střední kinetická energie molekuly ideálního plynu při teplotě 0 °C?`,
+              hint: p`Převeď teplotu na kelviny. Střední kinetickou energii získáš vynásobením teploty Boltzmannovou konstantou a faktorem 1,5.`,
+              text: p`Jaká je střední kinetická energie posuvného pohybu molekuly ideálního plynu při teplotě 0 °C?`,
               unit: 'J',
               answer: 5.654e-21,
               solution: p`$T = 273{,}15\ \mathrm{K}$, $\bar E_k = \dfrac{3}{2}kT = 1{,}5 \cdot 1{,}38\cdot10^{-23} \cdot 273{,}15\ \mathrm{J} \approx 5{,}65\cdot10^{-21}\ \mathrm{J}$.`,
             },
             {
               id: 'mol-8',
+              hint: p`Umocni vztah pro $v_k$ na druhou a vyjádři teplotu. Molární hmotnost dosaď v kg/mol.`,
               text: p`Při jaké teplotě je střední kvadratická rychlost molekul vodíku $\mathrm{H_2}$ rovna 2 000 m/s? ($M_m = 2\ \mathrm{g/mol}$)`,
               unit: 'K',
               answer: 320.9,
@@ -210,11 +221,12 @@ $$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
           ],
         },
         {
+          diagram: 'graph',
           title: 'Stavová rovnice ideálního plynu',
           body: p`
 <p>Stav plynu popisují čtyři <mark>stavové veličiny</mark>: tlak $p$, objem $V$, teplota $T$ a množství plynu ($n$ nebo $N$). Nejsou na sobě nezávislé – svazuje je jedna rovnice. <mark>Když znáš tři, dopočítáš čtvrtou.</mark></p>
 
-<div class="box formula">
+<div class="box formula" data-name="Stavová rovnice ideálního plynu">
 $$pV = nRT$$
 <ul class="legend">
   <li>$p$ – tlak [Pa]</li>
@@ -227,7 +239,7 @@ $$pV = nRT$$
 
 <p>Stejná rovnice v dalších tvarech – vyber ten, který sedí k zadání:</p>
 
-<div class="box formula">
+<div class="box formula" data-name="Další tvary stavové rovnice">
 $$pV = NkT$$ $$pV = \frac{m}{M_m}\,RT$$
 <ul class="legend">
   <li>Znáš <b>počet molekul</b> $N$ → první tvar (s $k$).</li>
@@ -236,6 +248,7 @@ $$pV = NkT$$ $$pV = \frac{m}{M_m}\,RT$$
 </div>
 
 <h3>Jak tomu rozumět</h3>
+<p>V každém příkladu měníme jen jednu z veličin a sledujeme, jak se změní tlak. Ostatní veličiny zůstávají stejné.</p>
 <ul>
   <li>Dvakrát <b>víc plynu</b> ve stejné nádobě → dvakrát víc nárazů na stěnu → <mark>dvojnásobný tlak</mark>.</li>
   <li>Dvakrát <b>vyšší teplota</b> (v K!) → molekuly narážejí rychleji a silněji → <mark>dvojnásobný tlak</mark>.</li>
@@ -249,7 +262,7 @@ $$pV = NkT$$ $$pV = \frac{m}{M_m}\,RT$$
 <h3>Plyn stálé hmotnosti</h3>
 <p>Když z nádoby nic neuniká a nic nepřibývá, je $n$ stálé, a tedy i $\frac{pV}{T} = nR$ je stálé. Porovnáme stav na začátku (1) a na konci (2):</p>
 
-<div class="box formula">
+<div class="box formula" data-name="Plyn stálé hmotnosti">
 $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
 <ul class="legend">
   <li>Index 1 = počáteční stav, 2 = konečný stav.</li>
@@ -264,7 +277,7 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
 </div>
 
 <div class="box def">
-<p><b>Normální podmínky:</b> $p_n = 101\,325\ \mathrm{Pa}$, $T_n = 273{,}15\ \mathrm{K}$ (0 °C). Za těchto podmínek zaujímá <mark>1 mol jakéhokoli plynu asi 22,4 l</mark> – zhruba dva kbelíky.</p>
+<p><b>Normální podmínky:</b> $p_n = 101\,325\ \mathrm{Pa}$, $T_n = 273{,}15\ \mathrm{K}$ (0 °C). Za těchto podmínek zaujímá <mark>1 mol ideálního plynu asi 22,4 l</mark> – zhruba dva kbelíky.</p>
 </div>
 
 <div class="box sum">
@@ -279,6 +292,7 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
           problems: [
             {
               id: 'mol-9',
+              hint: p`Jde o normální podmínky. Jaký objem v litrech zaujme jeden mol?`,
               text: p`Jaký objem zaujímají 2 mol ideálního plynu při teplotě 0 °C a tlaku 101 325 Pa?`,
               unit: 'l',
               answer: 44.8,
@@ -286,6 +300,7 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
             },
             {
               id: 'mol-10',
+              hint: p`Z hmotnosti kyslíku vypočti látkové množství. Do stavové rovnice dosaď objem v m³ a teplotu v K. Výsledný tlak převeď na kPa.`,
               text: p`V nádobě o objemu 10 l je 64 g kyslíku $\mathrm{O_2}$ o teplotě 27 °C. Jaký je jeho tlak? ($M_m = 32\ \mathrm{g/mol}$)`,
               unit: 'kPa',
               answer: 498.8,
@@ -293,6 +308,7 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
             },
             {
               id: 'mol-11',
+              hint: p`Použij tvar $pV = NkT$ a vyjádři $N$. Nezapomeň na pascaly a kelviny.`,
               text: p`Kolik molekul plynu je v 1 m³ při teplotě 20 °C a tlaku 100 kPa?`,
               unit: '',
               answer: 2.472e25,
@@ -300,7 +316,8 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
             },
             {
               id: 'mol-12',
-              text: p`Pneumatika má při 7 °C tlak 200 kPa. Po jízdě se vzduch v ní ohřál na 37 °C. Jaký je nyní tlak, jestliže se objem pneumatiky nezměnil?`,
+              hint: p`Při stejném objemu se tlak mění ve stejném poměru jako teplota v kelvinech.`,
+              text: p`Pneumatika má při 7 °C absolutní tlak 200 kPa. Po jízdě se vzduch v ní ohřál na 37 °C. Jaký je nyní tlak, jestliže se objem pneumatiky nezměnil?`,
               unit: 'kPa',
               answer: 221.4,
               solution: p`$V$ = konst.: $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$, $p_2 = p_1 \dfrac{T_2}{T_1} = 200 \cdot \dfrac{310{,}15}{280{,}15}\ \mathrm{kPa} \approx 221\ \mathrm{kPa}$.`,
@@ -308,6 +325,7 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
           ],
         },
         {
+          diagram: 'piston',
           title: 'Děje v ideálním plynu',
           body: p`
 <p>Často se s plynem něco děje (ohříváme ho, stlačujeme), ale <mark>jedna veličina zůstává stálá</mark>. Rovnice $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$ se pak zjednoduší – stálou veličinu prostě „škrtneš“.</p>
@@ -316,8 +334,10 @@ $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$
 <p><b>Jak si zapamatovat názvy</b> (z řečtiny, <i>izo</i> = stejný): <b>izo-termický</b> = stejná teplota (termo = teplo), <b>izo-barický</b> = stejný tlak (baros = tíha), <b>izo-chorický</b> = stejný objem (chóros = prostor).</p>
 </div>
 
+<div data-gas-graph></div>
+
 <h3>Izotermický děj – $T$ = konst.</h3>
-<div class="box formula">
+<div class="box formula" data-name="Izotermický děj">
 $$p_1V_1 = p_2V_2$$
 <ul class="legend">
   <li><b>Boylův–Mariottův zákon</b>: tlak a objem jsou <mark>nepřímo úměrné</mark>.</li>
@@ -329,7 +349,7 @@ $$p_1V_1 = p_2V_2$$
 </div>
 
 <h3>Izobarický děj – $p$ = konst.</h3>
-<div class="box formula">
+<div class="box formula" data-name="Izobarický děj">
 $$\frac{V_1}{T_1} = \frac{V_2}{T_2}$$
 <ul class="legend">
   <li><b>Gay-Lussacův zákon</b>: objem je <mark>přímo úměrný</mark> teplotě.</li>
@@ -341,7 +361,7 @@ $$\frac{V_1}{T_1} = \frac{V_2}{T_2}$$
 </div>
 
 <h3>Izochorický děj – $V$ = konst.</h3>
-<div class="box formula">
+<div class="box formula" data-name="Izochorický děj">
 $$\frac{p_1}{T_1} = \frac{p_2}{T_2}$$
 <ul class="legend">
   <li><b>Charlesův zákon</b>: tlak je <mark>přímo úměrný</mark> teplotě.</li>
@@ -353,7 +373,7 @@ $$\frac{p_1}{T_1} = \frac{p_2}{T_2}$$
 </div>
 
 <h3>Adiabatický děj – žádná výměna tepla</h3>
-<div class="box formula">
+<div class="box formula" data-name="Adiabatický děj">
 $$pV^{\kappa} = \text{konst.}$$
 <ul class="legend">
   <li><b>Poissonův zákon</b>, $\kappa = c_p/c_V > 1$ (Poissonova konstanta, pro vzduch asi 1,4).</li>
@@ -383,6 +403,7 @@ $$pV^{\kappa} = \text{konst.}$$
           problems: [
             {
               id: 'mol-13',
+              hint: p`Při stálé teplotě je součin tlaku a objemu stálý. Kolikrát se zmenšil objem?`,
               text: p`Plyn o objemu 6 l a tlaku 100 kPa byl izotermicky stlačen na objem 2 l. Jaký je jeho tlak?`,
               unit: 'kPa',
               answer: 300,
@@ -390,6 +411,7 @@ $$pV^{\kappa} = \text{konst.}$$
             },
             {
               id: 'mol-14',
+              hint: p`Za stálého tlaku je objem přímo úměrný teplotě v kelvinech.`,
               text: p`Plyn o objemu 3 l a teplotě 27 °C byl za stálého tlaku zahřát na 127 °C. Jaký je jeho objem?`,
               unit: 'l',
               answer: 4.0,
@@ -397,6 +419,7 @@ $$pV^{\kappa} = \text{konst.}$$
             },
             {
               id: 'mol-15',
+              hint: p`Objem láhve je stálý. Teplotu v kelvinech vynásob poměrem tlaků a výsledek převeď zpět na °C.`,
               text: p`Ocelová láhev obsahuje plyn o tlaku 15 MPa při teplotě 20 °C. Při jaké teplotě by tlak dosáhl 16,5 MPa?`,
               unit: '°C',
               answer: 49.3,
@@ -404,6 +427,7 @@ $$pV^{\kappa} = \text{konst.}$$
             },
             {
               id: 'mol-16',
+              hint: p`Mění se objem i teplota. Porovnej hodnoty $pV/T$ před stlačením a po něm.`,
               text: p`Plyn má objem 10 l, tlak 100 kPa a teplotu 27 °C. Po stlačení na 5 l se ohřál na 77 °C. Jaký je jeho tlak?`,
               unit: 'kPa',
               answer: 233.3,
