@@ -60,3 +60,19 @@ mark { background: var(--mark); color: inherit; padding: 0 .15em; border-radius:
 table { border-collapse: collapse; width: 100%; font-size: .93rem; display: block; overflow-x: auto; }
 th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line); }
 .notes section, #priklady { scroll-margin-top: 4.5rem; }
+/* Phone: smaller text and tighter spacing so more fits on screen */
+@media (max-width: 600px) {
+  body { font-size: 15px; line-height: 1.45; }
+  main { padding: .6rem; }
+  h1 { font-size: 1.35rem; }
+  .notes h2 { font-size: 1.1rem; }
+  .notes h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+  .num { width: 1.6rem; height: 1.6rem; font-size: .85rem; }
+  .card { padding: .75rem; margin: .5rem 0; }
+  .notes { padding: .8rem .7rem; }
+  .box { padding: .45rem .65rem; margin: .7rem 0; }
+  .box ol, .box ul:not(.legend), .notes > section > ul { padding-left: 1.2rem; }
+  .legend, table { font-size: .85rem; }
+  .box.formula .katex-display { font-size: 1.05em; }
+  .notes section + section { margin-top: 1.6rem; padding-top: 1rem; }
+}
