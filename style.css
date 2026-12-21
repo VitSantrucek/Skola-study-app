@@ -1,109 +1,113 @@
-/* Art direction: desert architecture, organic side. Sandstone carved and eroded by wind,
-   arched rock niches, dune silhouettes, sand grain texture, soft light falling into recesses.
-   Dark mode = desert night. References: Fremen sietches carved in rock, Carlo Scarpa's stepped
-   concrete edges (section dividers), Ammar Khammash and Middle Eastern vernacular stone. */
+/* Art direction: desert at dusk, cinematic and clean. Frosted glass panels over a glowing horizon,
+   hairline gold borders, capsules, arches and glowing orbs; thin wide display type.
+   Colour system (OKLCH, so lightness and saturation are perceptually even):
+   - 60-30-10: 60 % warm near-black (background), 30 % ivory/sand (text, glass), 10 % amber (accent).
+   - Category colours share one lightness and chroma, only hue changes, so no box shouts louder than another.
+     Hues are spread round the wheel; "pojem" (blue, 235°) is the complement of the amber "vzorec" (75°),
+     the two most frequent boxes. "Pozor" alone is more saturated and darker red: a signal colour.
+   - Muted, dusty chroma (~0.08-0.1) keeps everything in the desert palette. */
 :root {
-  --fg: #2a2118; --muted: #7a6a57; --bg: #e4d6bf; --card: #efe6d7; --line: #cdb99a;
-  --slab: #2a2017; --slab-fg: #efe3cf;
-  --accent: #a8581d; --ok: #5b7537; --bad: #a3401f;
-  --def: #3f5a70; --formula: #a8581d; --analogy: #6c7440; --warn: #a3401f; --sum: #6a4f6c; --tip: #3f6f6a;
-  --mark: #e6c389;
-  --shadow: 0 1px 0 rgba(255,250,240,.6) inset, 0 22px 44px -26px rgba(90,55,20,.45);
-  --carve: inset 0 2px 7px rgba(90,60,25,.13);
-  --sky: linear-gradient(180deg, #f2e8d6 0%, #e6d8bf 45%, #dcc8a6 100%);
-  --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 210C240 140 430 165 650 205S1090 285 1440 185V320H0Z' fill='%23d8c4a0'/%3E%3Cpath d='M0 265C300 225 520 300 830 258S1250 215 1440 262V320H0Z' fill='%23cdb48c'/%3E%3C/svg%3E");
-  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V8C1180 22 980 4 720 12S240 24 0 6Z' fill='%232a2017'/%3E%3Cpath d='M0 6C240 24 460 20 720 12S1180 22 1440 8' fill='none' stroke='%23c26a24' stroke-width='1.5'/%3E%3C/svg%3E");
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --steps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M0 12.5H42V8.5H52V4.5H62V.5H78V4.5H88V8.5H98V12.5H140' fill='none' stroke='%23c4ad89'/%3E%3C/svg%3E");
-  --display: "Michroma", "Eurostile", "Arial Black", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fg: #ecdfca; --muted: #9e8e77; --bg: #110e0b; --card: #1b1612; --line: #342a20;
-    --slab: #0a0806; --slab-fg: #ecdfca;
-    --accent: #d68a3c; --ok: #9bb66a; --bad: #e07850;
-    --def: #8fb0c9; --formula: #d68a3c; --analogy: #b8bf82; --warn: #e07850; --sum: #bf9cc2; --tip: #86bdb5;
-    --mark: #5a4220;
-    --steps: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 14'%3E%3Cpath d='M0 12.5H42V8.5H52V4.5H62V.5H78V4.5H88V8.5H98V12.5H140' fill='none' stroke='%234a3b2c'/%3E%3C/svg%3E");
-    --shadow: 0 1px 0 rgba(255,220,170,.05) inset, 0 24px 48px -24px rgba(0,0,0,.7);
-    --carve: inset 0 2px 8px rgba(0,0,0,.35);
-    --sky: radial-gradient(120% 55% at 50% -5%, #2c2218 0%, #110e0b 62%);
-    --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 210C240 140 430 165 650 205S1090 285 1440 185V320H0Z' fill='%231c1712'/%3E%3Cpath d='M0 265C300 225 520 300 830 258S1250 215 1440 262V320H0Z' fill='%23241d16'/%3E%3C/svg%3E");
-    --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V8C1180 22 980 4 720 12S240 24 0 6Z' fill='%230a0806'/%3E%3Cpath d='M0 6C240 24 460 20 720 12S1180 22 1440 8' fill='none' stroke='%23d68a3c' stroke-width='1.5'/%3E%3C/svg%3E");
-  }
+  color-scheme: dark;
+  --bg: oklch(0.15 0.014 50);
+  --fg: oklch(0.93 0.022 80);
+  --muted: oklch(0.72 0.03 70);
+  --line: oklch(0.85 0.06 75 / 0.15);
+  --glass: oklch(0.19 0.018 55 / 0.66);
+  --accent: oklch(0.82 0.12 75);
+  --heading: oklch(0.87 0.07 78);
+  --def: oklch(0.8 0.08 235);
+  --formula: var(--accent);
+  --analogy: oklch(0.8 0.09 135);
+  --warn: oklch(0.7 0.15 28);
+  --sum: oklch(0.79 0.08 320);
+  --tip: oklch(0.8 0.08 190);
+  --ok: oklch(0.78 0.12 145);
+  --bad: var(--warn);
+  --display: "Michroma", "Eurostile", sans-serif;
+  --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 190C260 120 470 150 690 200S1110 280 1440 170V320H0Z' fill='%23201510'/%3E%3Cpath d='M0 258C300 215 540 295 850 250S1260 210 1440 255V320H0Z' fill='%23130c09'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; font: 17px/1.6 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); min-height: 100vh;
-  background: var(--grain), var(--dunes) bottom / 100% 34vh no-repeat fixed, var(--sky) fixed, var(--bg);
+  background:
+    radial-gradient(34vmax 34vmax at 82% 70%, oklch(0.75 0.15 60 / 0.22), transparent 65%) fixed,
+    var(--dunes) bottom / 100% 36vh no-repeat fixed,
+    linear-gradient(180deg, oklch(0.13 0.012 40) 0%, oklch(0.17 0.02 45) 45%, oklch(0.3 0.06 52) 78%, oklch(0.2 0.03 45) 100%) fixed,
+    var(--bg);
 }
 a { color: var(--accent); text-underline-offset: .2em; }
+::selection { background: oklch(0.82 0.12 75 / 0.35); }
 
-/* Header: dark rock with a wind-eroded lower edge and a thin line of light */
-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; background: var(--slab); color: var(--slab-fg); position: sticky; top: 0; z-index: 1; }
-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: var(--edge) 0 0 / 100% 100%; pointer-events: none; }
-header .muted { color: #a8977f; }
-.logo { font: 400 .95rem var(--display); letter-spacing: .4em; text-transform: uppercase; color: var(--slab-fg); text-decoration: none; }
-main { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 30vh; }
+/* Glass */
+header, .card { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid var(--line); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.4rem; position: sticky; top: 0; z-index: 1; border-width: 0 0 1px; }
+header .muted { color: var(--muted); }
+.logo { font: .9rem var(--display); letter-spacing: .5em; text-transform: uppercase; color: var(--heading); text-decoration: none; }
+main { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 32vh; }
 
 h1, h2, h3, .toc b, summary, button, .button { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
-h1 { font-size: 1.9rem; letter-spacing: .12em; line-height: 1.25; margin: .4rem 0 1.25rem; padding-bottom: 1.1rem;
-  background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent) bottom / 100% 1px no-repeat; }
-h2 { font-size: 1.05rem; letter-spacing: .12em; margin: 3rem 0 1rem; }
-h3 { font-size: .85rem; letter-spacing: .12em; margin: 2rem 0 .75rem; color: var(--muted); }
-main > a:first-child { font: .72rem var(--display); letter-spacing: .3em; text-transform: uppercase; text-decoration: none; }
+h1 { font-size: 1.85rem; letter-spacing: .16em; line-height: 1.25; margin: .5rem 0 .6rem; color: var(--fg); }
+h2 { font-size: 1rem; letter-spacing: .14em; margin: 3rem 0 1rem; color: var(--heading); }
+h3 { font-size: .8rem; letter-spacing: .16em; margin: 2rem 0 .75rem; color: var(--muted); }
+main > a:first-child { font: .68rem var(--display); letter-spacing: .35em; text-transform: uppercase; text-decoration: none; }
 .katex { text-transform: none; } /* uppercase headings must not change physics symbols (p ≠ P) */
 
-/* Carved sandstone */
-.card { background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 22px; padding: 1.1rem 1.3rem; margin: 1rem 0; box-shadow: var(--shadow); }
-.topic { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; color: var(--fg); padding: 1.5rem 1.5rem; border-radius: 40px 40px 22px 22px; transition: transform .25s, background .25s; }
-.topic:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
-.topic b { font: 400 1rem var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.card { border-radius: 26px; padding: 1.2rem 1.4rem; margin: 1rem 0; box-shadow: 0 30px 60px -30px oklch(0 0 0 / 0.6); }
+.topic { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; color: var(--fg); padding: 1.6rem 1.6rem; border-radius: 44px 44px 26px 26px; transition: border-color .3s, box-shadow .3s; }
+.topic:hover { border-color: oklch(0.82 0.12 75 / 0.45); box-shadow: 0 0 40px -12px oklch(0.82 0.12 75 / 0.35); }
+.topic b { font: 400 1rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--heading); }
 .muted { color: var(--muted); font-size: .85rem; letter-spacing: .03em; }
-.notice { border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem; margin-bottom: 1.5rem; font-size: .88rem; background: color-mix(in srgb, var(--card) 60%, transparent); }
+.notice { border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.2rem; margin-bottom: 1.5rem; font-size: .86rem; color: var(--muted); background: var(--glass); }
 
 /* Problems */
-.problem { border-left: 4px solid var(--line); }
-.problem.ok { border-left-color: var(--ok); }
-.problem.fail { border-left-color: var(--bad); }
+.problem.ok { box-shadow: inset 3px 0 0 var(--ok), 0 30px 60px -30px oklch(0 0 0 / 0.6); }
+.problem.fail { box-shadow: inset 3px 0 0 var(--bad), 0 30px 60px -30px oklch(0 0 0 / 0.6); }
 .problem form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-input { font: inherit; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); width: 12rem; max-width: 100%; box-shadow: var(--carve); }
-input:focus { outline: none; border-color: var(--accent); box-shadow: var(--carve), 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-button, .button { font-size: .7rem; letter-spacing: .2em; padding: .78rem 1.3rem; border: 0; border-radius: 999px; background: var(--slab); color: var(--slab-fg); cursor: pointer; text-decoration: none; display: inline-block; transition: background .25s, transform .25s; }
-button:hover, .button:hover { background: var(--accent); transform: translateY(-1px); }
-button.secondary, .button.secondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
-header button { box-shadow: inset 0 0 0 1px #5a4a39; }
-@media (prefers-color-scheme: dark) { button:not(.secondary), .button:not(.secondary) { background: #2e251c; } }
+input { font: inherit; padding: .6rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; background: oklch(0.11 0.01 50 / 0.7); color: var(--fg); width: 12rem; max-width: 100%; }
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px oklch(0.82 0.12 75 / 0.2); }
+button, .button { font-size: .66rem; letter-spacing: .22em; padding: .8rem 1.4rem; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-block;
+  background: linear-gradient(180deg, oklch(0.87 0.1 80), oklch(0.74 0.13 62)); color: oklch(0.2 0.03 50); box-shadow: 0 0 24px -6px oklch(0.75 0.14 62 / 0.6); transition: filter .2s, box-shadow .2s; }
+button:hover, .button:hover { filter: brightness(1.08); box-shadow: 0 0 32px -4px oklch(0.75 0.14 62 / 0.75); }
+button.secondary, .button.secondary { background: oklch(0.2 0.02 55 / 0.6); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
 .result.ok { color: var(--ok); font-weight: 700; }
 .result.fail { color: var(--bad); font-weight: 700; }
 details { margin-top: .5rem; }
-summary { cursor: pointer; color: var(--accent); font-size: .68rem; letter-spacing: .2em; }
+summary { cursor: pointer; color: var(--accent); font-size: .64rem; letter-spacing: .24em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; }
 
-/* Notes: one continuous carved slab with an arched top like a rock niche */
-.toc { border-radius: 40px 40px 22px 22px; padding: 1.4rem 1.6rem; }
-.toc b { font-size: .72rem; letter-spacing: .3em; }
-.toc ol { margin: .6rem 0 0; padding-left: 1.6rem; }
-.toc li { padding: .15rem 0; }
-.toc li::marker { font-family: var(--display); font-size: .75em; color: var(--muted); }
-.toc a { text-decoration: none; }
-.key { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; margin: 1.1rem 0; }
-.key .box, .key .box.formula { margin: 0; padding: .25rem .75rem; border: 0; border-radius: 999px; box-shadow: none; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
-.key .box::before { display: none; }
-.notes { padding: 2.25rem 2.25rem; border-radius: 64px 64px 28px 28px; }
-/* Section divider: a stepped notch in the middle (after Carlo Scarpa), fading out to the sides */
-.notes section + section { margin-top: 3.5rem; padding-top: 2.75rem;
-  background: var(--steps) top center / 140px 14px no-repeat,
-    linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 42%, transparent 42% 58%, var(--line) 58%, var(--line) 85%, transparent) 0 12px / 100% 1px no-repeat; }
-.notes h2 { margin: 0 0 1.25rem; display: flex; align-items: center; gap: .9rem; }
-.notes h3 { margin: 2rem 0 .6rem; color: var(--fg); }
-/* Section number in an arched niche, lit from above */
-.num { flex: none; width: 1.7rem; height: 2.7rem; border-radius: 999px 999px 6px 6px; background: linear-gradient(180deg, var(--accent), var(--fg) 75%); color: var(--card); display: grid; place-items: end center; padding-bottom: .35rem; font: .78rem var(--display); letter-spacing: 0; }
-mark { background: linear-gradient(transparent 52%, var(--mark) 52%); color: inherit; padding: 0 .1em; border-radius: 0 0 4px 4px; }
+/* Contents as a timeline with circle nodes */
+.toc { border-radius: 44px 44px 26px 26px; padding: 1.5rem 1.8rem; }
+.toc b { font-size: .68rem; letter-spacing: .35em; color: var(--muted); }
+.toc ol { list-style: none; margin: .9rem 0 0 .35rem; padding: 0; border-left: 1px solid var(--line); }
+.toc li { position: relative; padding: .3rem 0 .3rem 1.4rem; }
+.toc li::before { content: ""; position: absolute; left: -6px; top: .85rem; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); }
+.toc li:last-child::before { background: var(--accent); box-shadow: 0 0 10px oklch(0.82 0.12 75 / 0.7); }
+.toc a { text-decoration: none; color: var(--fg); transition: color .2s; }
+.toc a:hover { color: var(--accent); }
+.toc li:last-child a b { font-size: .72rem; letter-spacing: .25em; color: var(--accent); }
 
-/* Colour-coded boxes, recessed into the stone */
-.box { --c: var(--accent); border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); border-radius: 6px 22px 22px 6px; padding: .85rem 1.15rem; margin: 1.25rem 0; box-shadow: var(--carve); }
-.box::before { display: block; font: .6rem var(--display); letter-spacing: .26em; text-transform: uppercase; color: var(--c); margin-bottom: .35rem; }
+.key { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; margin: 1.2rem 0; }
+.key .box, .key .box.formula { margin: 0; padding: .45rem .9rem; line-height: 1; border-radius: 999px; color: var(--c); background: color-mix(in oklch, var(--c) 12%, transparent); }
+.key .box::before { display: none; }
+
+/* Notes: one tall glass panel with an arched top */
+.notes { padding: 2.4rem 2.4rem; border-radius: 72px 72px 28px 28px; }
+.notes section + section { margin-top: 3.5rem; padding-top: 3rem;
+  background: radial-gradient(circle, var(--accent) 0 2.5px, transparent 3.5px) top center / 12px 12px no-repeat,
+    linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent) 0 6px / 100% 1px no-repeat; }
+.notes h2 { margin: 0 0 1.3rem; display: flex; align-items: center; gap: 1rem; }
+.notes h3 { margin: 2rem 0 .6rem; color: var(--heading); }
+/* Section number in a glowing ring, like the orbs and portraits in the references */
+.num { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; font: .8rem var(--display); color: var(--accent);
+  border: 1px solid oklch(0.82 0.12 75 / 0.6); background: radial-gradient(circle at 50% 30%, oklch(0.82 0.12 75 / 0.25), transparent 70%); box-shadow: 0 0 18px -2px oklch(0.75 0.14 62 / 0.45); }
+mark { background: linear-gradient(transparent 60%, oklch(0.82 0.12 75 / 0.32) 60%); color: inherit; padding: 0 .1em; }
+strong, b { color: oklch(0.97 0.02 80); }
+
+/* Colour-coded boxes: tinted glass, hairline border in the category colour, a glowing dot before the label */
+.box { --c: var(--accent); border: 1px solid color-mix(in oklch, var(--c) 30%, transparent); border-radius: 20px; padding: .9rem 1.2rem; margin: 1.25rem 0;
+  background: linear-gradient(105deg, color-mix(in oklch, var(--c) 14%, transparent), color-mix(in oklch, var(--c) 4%, transparent) 65%); }
+.box::before { display: block; width: fit-content; font: .58rem var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--c); margin-bottom: .4rem; padding-left: 16px;
+  background: radial-gradient(circle, var(--c) 0 3px, transparent 4px) 0 50% / 8px 8px no-repeat; }
 .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
 .box.def { --c: var(--def); } .box.def::before { content: "Pojem"; }
 .box.formula { --c: var(--formula); } .box.formula::before { content: "Vzorec"; }
@@ -111,41 +115,41 @@ mark { background: linear-gradient(transparent 52%, var(--mark) 52%); color: inh
 .box.warn { --c: var(--warn); } .box.warn::before { content: "Pozor"; }
 .box.sum { --c: var(--sum); } .box.sum::before { content: "Shrnutí"; }
 .box.tip { --c: var(--tip); } .box.tip::before { content: "Tip"; }
-/* Formula: a lit alcove, light falling from above */
-.box.formula { border-radius: 36px 36px 18px 18px; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-top: 0;
-  background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), color-mix(in srgb, var(--c) 5%, var(--card)); }
-.box.formula::before { text-align: center; }
-.box.formula .katex-display { font-size: 1.2em; margin: .6rem 0; }
-.legend { list-style: none; padding: .6rem 0 0; margin: 0; font-size: .92rem;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 35%, transparent) 15%, color-mix(in srgb, var(--c) 35%, transparent) 85%, transparent) top / 100% 1px no-repeat; }
+/* Formula: an arched alcove with light falling from above */
+.box.formula { border-radius: 48px 48px 20px 20px; padding-top: 1.1rem;
+  background: radial-gradient(80% 75% at 50% 0%, oklch(0.82 0.12 75 / 0.2), transparent 70%), oklch(0.17 0.02 55 / 0.5); }
+.box.formula::before { margin: 0 auto .3rem; }
+.box.formula .katex-display { font-size: 1.22em; margin: .5rem 0 .8rem; color: oklch(0.97 0.03 85); }
+.legend { list-style: none; padding: .7rem 0 0; margin: 0; font-size: .9rem; color: oklch(0.86 0.025 78);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--c) 40%, transparent) 20%, color-mix(in oklch, var(--c) 40%, transparent) 80%, transparent) top / 100% 1px no-repeat; }
 .legend li { padding: .12rem 0; }
 .flow { font-size: 1.05rem; }
 .flow span { color: var(--sum); font-weight: 700; }
-table { border-collapse: collapse; width: 100%; font-size: .92rem; display: block; overflow-x: auto; }
-th { font: .6rem var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; display: block; overflow-x: auto; }
+th { font: .58rem var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
 .notes section, #priklady { scroll-margin-top: 5rem; }
 
 /* Phone: smaller text and tighter spacing so more fits on screen */
 @media (max-width: 600px) {
   body { font-size: 15px; line-height: 1.45; }
-  header { padding: .7rem .8rem; }
-  .logo { letter-spacing: .3em; font-size: .85rem; }
+  header { padding: .7rem .9rem; }
+  .logo { letter-spacing: .35em; font-size: .8rem; }
   main { padding: 1.4rem .6rem 25vh; }
-  h1 { font-size: 1.25rem; letter-spacing: .08em; }
-  h2 { font-size: .9rem; margin-top: 2rem; }
-  .notes h2 { font-size: .86rem; gap: .6rem; }
-  .notes h3 { font-size: .78rem; margin: 1.3rem 0 .4rem; }
-  .num { width: 1.35rem; height: 2.2rem; font-size: .68rem; }
-  .card { padding: .8rem; margin: .5rem 0; border-radius: 18px; }
-  .topic { padding: 1.1rem 1rem; border-radius: 30px 30px 18px 18px; }
-  .toc { padding: 1rem 1.1rem; border-radius: 30px 30px 18px 18px; }
-  .notes { padding: 1.4rem .8rem 1rem; border-radius: 40px 40px 18px 18px; }
-  .box { padding: .55rem .7rem; margin: .8rem 0; border-radius: 4px 16px 16px 4px; }
-  .box.formula { border-radius: 26px 26px 14px 14px; }
+  h1 { font-size: 1.2rem; letter-spacing: .1em; }
+  h2 { font-size: .86rem; margin-top: 2rem; }
+  .notes h2 { font-size: .84rem; gap: .65rem; }
+  .notes h3 { font-size: .74rem; margin: 1.3rem 0 .4rem; }
+  .num { width: 1.9rem; height: 1.9rem; font-size: .7rem; }
+  .card { padding: .85rem; margin: .5rem 0; border-radius: 20px; }
+  .topic { padding: 1.2rem 1.1rem; border-radius: 32px 32px 20px 20px; }
+  .toc { padding: 1.1rem 1.2rem; border-radius: 32px 32px 20px 20px; }
+  .notes { padding: 1.6rem .85rem 1rem; border-radius: 44px 44px 20px 20px; }
+  .box { padding: .6rem .75rem; margin: .8rem 0; border-radius: 16px; }
+  .box.formula { border-radius: 32px 32px 16px 16px; }
   .box ol, .box ul:not(.legend), .notes > section > ul { padding-left: 1.2rem; }
-  .legend, table { font-size: .85rem; }
+  .legend, table { font-size: .84rem; }
   .box.formula .katex-display { font-size: 1.05em; }
-  .notes section + section { margin-top: 2rem; padding-top: 1.6rem; }
-  button, .button { padding: .68rem 1rem; }
+  .notes section + section { margin-top: 2rem; padding-top: 1.8rem; }
+  button, .button { padding: .7rem 1.1rem; }
 }
