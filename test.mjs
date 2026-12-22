@@ -56,4 +56,18 @@ expected.forEach((answer, i) => {
   assert.ok(problem?.hint && problem.solution);
   assert.equal(checkAnswer(String(answer), problem.answer, 0.001), true, problem.id);
 });
+// Liquids topic: recompute from the data given in each problem (g = 9,81).
+const g = 9.81, kap = [
+  2*0.04*0.04*1e3, 0.073*2*Math.PI*0.04*1e3, 0.04*2*0.1*0.06*1e3, 0.073*Math.PI*1e-3/g*1e6,
+  2*0.073/1e-4, 4*0.04/0.02, 2*0.073/1e-5/1e3,
+  2*0.073/(0.25e-3*1000*g)*1e3, 2*0.47/(0.5e-3*13600*g)*1e3, 2*2*0.022/(0.011*790*g)*1e3, 0.02*0.3e-3*800*g/2,
+  200*(1+1e-3*20), 1e-3*50*25, 13600*(1-1.8e-4*100),
+];
+const liquids = fyzika.topics.find(t => t.id === 'kapaliny').sections.flatMap(s => s.problems);
+assert.equal(liquids.length, kap.length);
+kap.forEach((answer, i) => {
+  const problem = liquids.find(p => p.id === 'kap-' + (i+1));
+  assert.ok(problem?.hint && problem.solution);
+  assert.equal(checkAnswer(String(answer), problem.answer, 0.001), true, problem.id);
+});
 console.log('OK – kontrola odpovědí a fyzikální výpočty pro ' + ids.length + ' příkladů');

@@ -1,6 +1,6 @@
 # Škola
 
-Česká aplikace pro studium na gymnáziu. Molekulová fyzika pro sextu obsahuje čtyři kapitoly, 16 početních příkladů a 13 kartiček se vzorci.
+Česká aplikace pro studium na gymnáziu. Fyzika pro sextu: Molekulová fyzika (4 kapitoly, 16 příkladů) a Struktura a vlastnosti kapalin (povrchové napětí, kapilární tlak, kapilarita, roztažnost; 4 kapitoly, 14 příkladů).
 
 ## Spuštění
 

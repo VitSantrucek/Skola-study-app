@@ -33,6 +33,17 @@ const diagrams = {
     <path stroke-width="2" d="M16 10c2 22 8 32 39 36"/><circle cx="26" cy="35" r="3" fill="currentColor"/> `,
   piston: `<path d="M10 16v30a22 9 0 0 0 44 0V16M10 22a22 9 0 0 0 44 0M28 7v10a4 2 0 0 0 8 0V7M28 7a4 2 0 1 0 8 0 4 2 0 1 0-8 0ZM28 10a22 8 0 1 0 8 0"/>
     <path d="M16 49l10-14m0 17 13-20m-1 19 11-17M16 37l3-4m29 15 3-5" opacity=".6"/> `,
+  // Liquids: molecule inside pulled evenly, molecule at the surface pulled inwards.
+  surface: `<path d="M4 22c9-3 18 3 28 0s19-3 28 0" stroke-width="2"/>
+    <circle cx="32" cy="23" r="3" fill="currentColor"/><path d="M32 27v10m-3-3 3 3 3-3M28 25l-7 5m10-5" />
+    <circle cx="32" cy="46" r="3" fill="currentColor"/><path d="M32 42v-6m0 14v6m-4-10h-6m14 0h6" opacity=".6"/>`,
+  drop: `<path d="M32 6C24 20 14 30 14 41a18 18 0 0 0 36 0C50 30 40 20 32 6Z"/>
+    <path d="M32 50v-8m-5 3 5-5 5 5M22 37l6 3m14-3-6 3" opacity=".6"/>`,
+  capillary: `<path d="M4 44h56M8 44v14h48V44" opacity=".6"/>
+    <path d="M22 8v44m6-44v44M36 8v44m8-44v44" stroke-width="1.6"/>
+    <path d="M22 22a3 3 0 0 0 6 0M36 34a4 4 0 0 0 8 0" stroke-width="2"/>`,
+  expansion: `<path d="M27 8a5 5 0 0 1 10 0v34a9 9 0 1 1-10 0Z"/><circle cx="32" cy="49" r="5" fill="currentColor"/>
+    <path d="M32 44V20" stroke-width="3"/><path d="M41 14h6m-6 8h4m-4 8h6m-6 8h4" opacity=".6"/>`,
 };
 
 export const diagram = name => `<span class="diagram ${name}"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${diagrams[name] || diagrams.atom}</svg></span>`;

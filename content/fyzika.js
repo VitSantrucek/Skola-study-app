@@ -437,5 +437,313 @@ $$pV^{\kappa} = \text{konst.}$$
         },
       ],
     },
+    {
+      id: 'kapaliny',
+      name: 'Struktura a vlastnosti kapalin',
+      year: 'sexta',
+      featuredFormula: 'h = \\frac{2\\sigma}{R\\rho g}',
+      sections: [
+        {
+          diagram: 'surface',
+          title: 'Povrchová vrstva a povrchové napětí',
+          body: p`
+<p>Proč je kapka kulatá? Proč vodoměrka běhá po hladině a proč plave ocelová jehla, když ji opatrně položíš na vodu? Všechno má na svědomí <mark>povrchová vrstva kapaliny</mark>, která se chová jako napnutá pružná blána.</p>
+
+<div class="box def">
+<p><b>Povrchová vrstva</b> je tenká vrstva molekul u povrchu kapaliny. Její tloušťka je asi jako <b>poloměr sféry molekulového působení</b> (zhruba $10^{-9}\ \mathrm{m}$), tedy vzdálenost, do které na sebe molekuly ještě znatelně působí.</p>
+<ul>
+  <li>Molekula <b>uvnitř</b> kapaliny je přitahována sousedy ze všech stran stejně. Výslednice sil je <mark>nulová</mark>.</li>
+  <li>Molekula <b>v povrchové vrstvě</b> má sousedy jen pod sebou a vedle sebe. Výslednice sil míří <mark>dovnitř kapaliny</mark>.</li>
+</ul>
+</div>
+
+<div class="box analogy">
+<p>Představ si hlouček kamarádů, kteří se drží za ruce. Kdo stojí uprostřed, je tahán na všechny strany stejně a nehne se. Kdo stojí na kraji, toho ostatní táhnou <b>dovnitř</b>. Hlouček se proto sám stáhne do co nejmenšího, „kulatého“ tvaru. Kapka to dělá stejně: koule má při daném objemu nejmenší povrch.</p>
+</div>
+
+<p>Abychom molekulu dostali z nitra kapaliny do povrchové vrstvy, musíme vykonat práci proti těm silám mířícím dovnitř. Molekuly v povrchové vrstvě proto mají navíc <b>povrchovou energii</b>. Každá soustava se snaží mít co nejmenší energii, a tak se <mark>kapalina snaží mít co nejmenší povrch</mark>.</p>
+
+<h3>Povrchová síla a povrchové napětí</h3>
+<p>Povrchová vrstva táhne za všechno, co ji ohraničuje (drátek, okraj nádoby). Tato <b>povrchová síla</b> leží v rovině povrchu (je k němu tečná) a je kolmá k okraji. Čím delší okraj, tím větší síla. Proto zavádíme veličinu nezávislou na délce okraje: <b>povrchové napětí</b> $\sigma$.</p>
+
+<div class="box formula" data-name="Povrchové napětí">
+$$\sigma = \frac{F}{l}$$
+<ul class="legend">
+  <li>$\sigma$ – povrchové napětí [N/m]</li>
+  <li>$F$ – povrchová síla [N]</li>
+  <li>$l$ – délka okraje povrchové blány [m]</li>
+  <li>voda (20 °C): $\sigma \approx 0{,}073\ \mathrm{N/m}$; líh: $0{,}022\ \mathrm{N/m}$; rtuť: $0{,}47\ \mathrm{N/m}$</li>
+</ul>
+</div>
+
+<div class="box formula" data-name="Povrchová energie">
+$$\Delta E = \sigma\,\Delta S$$
+<ul class="legend">
+  <li>$\Delta E$ – přírůstek povrchové energie = práce potřebná ke zvětšení povrchu [J]</li>
+  <li>$\Delta S$ – o kolik se zvětšil povrch [m²]</li>
+  <li>Odtud druhá jednotka: $\mathrm{N/m} = \mathrm{J/m^2}$.</li>
+</ul>
+</div>
+
+<div class="box warn">
+<p><b>Blána má dva povrchy!</b> Mýdlová blána v rámečku je tenká vrstva kapaliny s povrchem <b>z obou stran</b>. Na drátek délky $l$ proto působí síla $F = 2\sigma l$ a při zvětšení blány o plochu $S$ vzroste povrch o $2S$.</p>
+<p>Podobně <b>kroužek</b> vytahovaný z kapaliny: blána ho drží po vnějším i vnitřním obvodu, takže $l = 2\cdot\pi d$.</p>
+</div>
+
+<div class="box tip">
+<p>Povrchové napětí <b>klesá s rostoucí teplotou</b> a výrazně ho snižují <b>saponáty</b> (povrchově aktivní látky). Proto teplá voda se saponátem lépe pronikne do vláken látky a umyje nádobí. Když kápneš saponát vedle plovoucí jehly, jehla se potopí.</p>
+</div>
+
+<div class="box sum">
+<p class="flow">molekuly na povrchu tahány dovnitř &nbsp;→&nbsp; povrchová energie &nbsp;→&nbsp; kapalina „chce“ co nejmenší povrch &nbsp;→&nbsp; povrchová síla $F = \sigma l$</p>
+</div>`,
+          problems: [
+            {
+              id: 'kap-1',
+              hint: p`Blána v rámečku má dva povrchy, takže působí na drátek dvakrát: $F = 2\sigma l$. Délku převeď na metry.`,
+              text: p`Pohyblivý drátek délky 4 cm ohraničuje mýdlovou blánu v rámečku. Jak velkou silou blána drátek táhne? ($\sigma = 0{,}040\ \mathrm{N/m}$)`,
+              unit: 'mN',
+              answer: 3.2,
+              solution: p`Blána má dva povrchy: $F = 2\sigma l = 2 \cdot 0{,}040 \cdot 0{,}04\ \mathrm{N} = 3{,}2\cdot10^{-3}\ \mathrm{N} = 3{,}2\ \mathrm{mN}$.`,
+            },
+            {
+              id: 'kap-2',
+              hint: p`Voda drží kroužek po vnějším i vnitřním obvodu. Délka okraje je tedy dvakrát obvod $\pi d$.`,
+              text: p`Tenký drátěný kroužek o průměru 4 cm leží na hladině vody. Jak velkou silou (navíc k tíze kroužku) ho musíme táhnout, abychom ho od hladiny odtrhli? ($\sigma = 0{,}073\ \mathrm{N/m}$)`,
+              unit: 'mN',
+              answer: 18.35,
+              solution: p`$l = 2\pi d = 2\pi \cdot 0{,}04\ \mathrm{m} \approx 0{,}251\ \mathrm{m}$, $F = \sigma l = 0{,}073 \cdot 0{,}251\ \mathrm{N} \approx 1{,}83\cdot10^{-2}\ \mathrm{N} \approx 18{,}3\ \mathrm{mN}$.`,
+            },
+            {
+              id: 'kap-3',
+              hint: p`Práce se rovná přírůstku povrchové energie $\sigma\,\Delta S$. Blána má dva povrchy, takže $\Delta S$ je dvojnásobek plochy rámečku.`,
+              text: p`Jakou práci musíme vykonat, abychom na rámečku o rozměrech 10 cm × 6 cm vytvořili mýdlovou blánu? ($\sigma = 0{,}040\ \mathrm{N/m}$)`,
+              unit: 'mJ',
+              answer: 0.48,
+              solution: p`$S = 0{,}10 \cdot 0{,}06\ \mathrm{m^2} = 6\cdot10^{-3}\ \mathrm{m^2}$, dva povrchy: $\Delta S = 1{,}2\cdot10^{-2}\ \mathrm{m^2}$. $W = \sigma\,\Delta S = 0{,}040 \cdot 1{,}2\cdot10^{-2}\ \mathrm{J} = 4{,}8\cdot10^{-4}\ \mathrm{J} = 0{,}48\ \mathrm{mJ}$.`,
+            },
+            {
+              id: 'kap-4',
+              hint: p`Kapka se utrhne, když její tíha $mg$ právě překoná povrchovou sílu po obvodu ústí kapiláry: $mg = \sigma \pi d$.`,
+              text: p`Z kapiláry o vnitřním průměru 1 mm pomalu odkapává voda. Jaká je hmotnost jedné kapky v okamžiku odtržení? ($\sigma = 0{,}073\ \mathrm{N/m}$, $g = 9{,}81\ \mathrm{m/s^2}$)`,
+              unit: 'mg',
+              answer: 23.38,
+              solution: p`$mg = \sigma \pi d \Rightarrow m = \dfrac{\sigma \pi d}{g} = \dfrac{0{,}073 \cdot \pi \cdot 10^{-3}}{9{,}81}\ \mathrm{kg} \approx 2{,}34\cdot10^{-5}\ \mathrm{kg} = 23{,}4\ \mathrm{mg}$.`,
+            },
+          ],
+        },
+        {
+          diagram: 'drop',
+          title: 'Zakřivený povrch a kapilární tlak',
+          body: p`
+<p>Na rovné hladině táhne povrchová vrstva jen do stran. Když je ale povrch <mark>zakřivený</mark> (kapka, bublina, hladina v úzké trubičce), výslednice povrchových sil míří ke středu křivosti. Povrch tak na kapalinu pod sebou tlačí jako napnutá blána. Tomu tlaku říkáme <b>kapilární tlak</b>.</p>
+
+<div class="box analogy">
+<p>Nafouknutý balonek: napnutá guma tlačí na vzduch uvnitř, proto je v balonku větší tlak než venku. Povrch kapky je taková „guma“ z molekul a stlačuje kapalinu uvnitř.</p>
+</div>
+
+<div class="box formula" data-name="Kapilární tlak">
+$$p_k = \frac{2\sigma}{R}$$
+<ul class="legend">
+  <li>$p_k$ – kapilární tlak [Pa]</li>
+  <li>$\sigma$ – povrchové napětí [N/m]</li>
+  <li>$R$ – poloměr kulového povrchu [m]</li>
+  <li>Čím <mark>menší kapka, tím větší tlak</mark>.</li>
+</ul>
+</div>
+
+<ul>
+  <li><b>Vypuklý</b> povrch (kapka): kapilární tlak míří <b>dovnitř</b> kapaliny, tlak v kapalině je větší.</li>
+  <li><b>Dutý</b> povrch (bublinka vzduchu ve vodě, hladina vody ve skleněné trubičce): kapilární tlak míří <b>ven</b> z kapaliny.</li>
+</ul>
+
+<div class="box warn">
+<p><b>Bublinka ve vodě × mýdlová bublina.</b> Bublinka vzduchu <b>ve vodě</b> má jen jeden povrch: $p_k = 2\sigma/R$. <b>Mýdlová bublina</b> ve vzduchu je blána se dvěma povrchy (vnějším i vnitřním): $p_k = 4\sigma/R$.</p>
+</div>
+
+<h3>Smáčení: přilne kapalina ke stěně?</h3>
+<p>U stěny nádoby soupeří dvě síly: <b>soudržnost</b> (přitahování molekul kapaliny navzájem) a <b>přilnavost</b> (přitahování molekul kapaliny a stěny). Výsledek popisuje <b>stykový úhel</b> $\vartheta$ mezi stěnou a povrchem kapaliny.</p>
+
+<div class="box def">
+<ul>
+  <li><b>Kapalina smáčí stěnu</b> ($\vartheta < 90°$): přilnavost převáží, kapalina se u stěny zvedá a v trubičce má <mark>dutý</mark> povrch (meniskus). Příklad: voda a čisté sklo.</li>
+  <li><b>Kapalina nesmáčí stěnu</b> ($\vartheta > 90°$): převáží soudržnost, kapalina se u stěny snižuje a má <mark>vypuklý</mark> povrch. Příklad: rtuť a sklo, voda a mastný povrch.</li>
+</ul>
+</div>
+
+<div class="box tip">
+<p>Proto se voda na naolejované pánvi nebo na listu lotosu sbalí do kuliček a na čistém skle se rozteče.</p>
+</div>`,
+          problems: [
+            {
+              id: 'kap-5',
+              hint: p`Kapka má jeden kulový povrch, použij $p_k = 2\sigma/R$. Poloměr převeď na metry.`,
+              text: p`Jaký je kapilární tlak v kapce vody o poloměru 0,1 mm? ($\sigma = 0{,}073\ \mathrm{N/m}$)`,
+              unit: 'Pa',
+              answer: 1460,
+              solution: p`$p_k = \dfrac{2\sigma}{R} = \dfrac{2 \cdot 0{,}073}{1\cdot10^{-4}}\ \mathrm{Pa} = 1\,460\ \mathrm{Pa}$.`,
+            },
+            {
+              id: 'kap-6',
+              hint: p`Mýdlová bublina je blána se dvěma povrchy, proto je tlak dvojnásobný: $p_k = 4\sigma/R$.`,
+              text: p`O kolik je tlak uvnitř mýdlové bubliny o poloměru 2 cm větší než tlak okolního vzduchu? ($\sigma = 0{,}040\ \mathrm{N/m}$)`,
+              unit: 'Pa',
+              answer: 8,
+              solution: p`Dva povrchy: $p_k = \dfrac{4\sigma}{R} = \dfrac{4 \cdot 0{,}040}{0{,}02}\ \mathrm{Pa} = 8\ \mathrm{Pa}$.`,
+            },
+            {
+              id: 'kap-7',
+              hint: p`Bublinka vzduchu ve vodě má jen jeden povrch. Poloměr je polovina průměru.`,
+              text: p`Ve vodě je bublinka vzduchu o průměru 0,02 mm. O kolik je tlak vzduchu v bublince větší než tlak okolní vody? ($\sigma = 0{,}073\ \mathrm{N/m}$)`,
+              unit: 'kPa',
+              answer: 14.6,
+              solution: p`$R = 0{,}01\ \mathrm{mm} = 10^{-5}\ \mathrm{m}$, $p_k = \dfrac{2\sigma}{R} = \dfrac{2 \cdot 0{,}073}{10^{-5}}\ \mathrm{Pa} = 14\,600\ \mathrm{Pa} = 14{,}6\ \mathrm{kPa}$.`,
+            },
+          ],
+        },
+        {
+          diagram: 'capillary',
+          title: 'Kapilarita',
+          body: p`
+<p>Ponoříš-li do vody tenkou skleněnou trubičku (<b>kapiláru</b>, z lat. <i>capillus</i> = vlas), voda v ní vystoupí výš než okolní hladina. Rtuť naopak klesne níž. Jevu říkáme <b>kapilarita</b>.</p>
+
+<div class="box def">
+<ul>
+  <li><b>Kapilární elevace</b> – kapalina, která stěny <b>smáčí</b>, v kapiláře <mark>vystoupí</mark> (voda ve skle).</li>
+  <li><b>Kapilární deprese</b> – kapalina, která stěny <b>nesmáčí</b>, v kapiláře <mark>klesne</mark> (rtuť ve skle).</li>
+</ul>
+</div>
+
+<p>Proč? Hladina v kapiláře je zakřivená a pod ní působí kapilární tlak. Kapalina vystoupí (nebo klesne) právě tak vysoko, aby <mark>hydrostatický tlak sloupce $h\rho g$ vyrovnal kapilární tlak $2\sigma/R$</mark>.</p>
+
+<div class="box formula" data-name="Výška kapilární elevace">
+$$h = \frac{2\sigma}{R\rho g}$$
+<ul class="legend">
+  <li>$h$ – výška vystoupení (poklesu) hladiny [m]</li>
+  <li>$R$ – <b>vnitřní poloměr</b> kapiláry [m]</li>
+  <li>$\rho$ – hustota kapaliny [kg/m³]</li>
+  <li>$g = 9{,}81\ \mathrm{m/s^2}$</li>
+  <li>Platí pro dokonalé smáčení (nebo nesmáčení), kdy je hladina polokulová.</li>
+</ul>
+</div>
+
+<div class="box analogy">
+<p>Je to přetahovaná: povrch kapaliny se „drápe“ po stěně nahoru a táhne sloupec za sebou, tíha sloupce ho stahuje dolů. Čím je trubička užší, tím je sloupec lehčí a vytáhne se výš. Proto <mark>$h$ je nepřímo úměrná poloměru</mark>: poloviční poloměr = dvojnásobná výška.</p>
+</div>
+
+<div class="box warn">
+<p><b>Poloměr, ne průměr!</b> V zadání bývá často <b>průměr</b> kapiláry. Do vzorce dosaď $R = d/2$, jinak vyjde výška poloviční.</p>
+</div>
+
+<div class="box tip">
+<p><b>Kapilarita kolem nás:</b> knot svíčky nasává vosk, ručník a papírový kapesník sají vodu, voda vzlíná do zdí (proto se domy izolují od základů), půdou stoupá voda ke kořenům rostlin. Naopak kypření půdy přeruší jemné kapiláry a voda se z ní tolik neodpařuje.</p>
+</div>
+
+<div class="box sum">
+<p class="flow">kapilární tlak $\dfrac{2\sigma}{R}$ &nbsp;=&nbsp; hydrostatický tlak $h\rho g$ &nbsp;→&nbsp; $h = \dfrac{2\sigma}{R\rho g}$</p>
+</div>`,
+          problems: [
+            {
+              id: 'kap-8',
+              hint: p`Pozor, v zadání je průměr. Poloměr je 0,25 mm. Výsledek převeď na milimetry.`,
+              text: p`Do jaké výšky vystoupí voda ve skleněné kapiláře o vnitřním průměru 0,5 mm? ($\sigma = 0{,}073\ \mathrm{N/m}$, $\rho = 1\,000\ \mathrm{kg/m^3}$, $g = 9{,}81\ \mathrm{m/s^2}$)`,
+              unit: 'mm',
+              answer: 59.53,
+              solution: p`$R = 0{,}25\cdot10^{-3}\ \mathrm{m}$, $h = \dfrac{2\sigma}{R\rho g} = \dfrac{2 \cdot 0{,}073}{0{,}25\cdot10^{-3} \cdot 1\,000 \cdot 9{,}81}\ \mathrm{m} \approx 0{,}0595\ \mathrm{m} = 59{,}5\ \mathrm{mm}$.`,
+            },
+            {
+              id: 'kap-9',
+              hint: p`Rtuť sklo nesmáčí, takže klesne. Velikost poklesu spočítáš stejným vzorcem jako elevaci.`,
+              text: p`O kolik klesne hladina rtuti ve skleněné kapiláře o vnitřním poloměru 0,5 mm pod okolní hladinu? ($\sigma = 0{,}47\ \mathrm{N/m}$, $\rho = 13\,600\ \mathrm{kg/m^3}$, $g = 9{,}81\ \mathrm{m/s^2}$)`,
+              unit: 'mm',
+              answer: 14.09,
+              solution: p`$h = \dfrac{2\sigma}{R\rho g} = \dfrac{2 \cdot 0{,}47}{0{,}5\cdot10^{-3} \cdot 13\,600 \cdot 9{,}81}\ \mathrm{m} \approx 0{,}0141\ \mathrm{m} = 14{,}1\ \mathrm{mm}$.`,
+            },
+            {
+              id: 'kap-10',
+              hint: p`Vyjádři ze vzorce pro elevaci poloměr: $R = \dfrac{2\sigma}{h\rho g}$. Průměr je dvojnásobek.`,
+              text: p`Líh vystoupil v kapiláře do výšky 11 mm. Jaký je vnitřní průměr kapiláry? ($\sigma = 0{,}022\ \mathrm{N/m}$, $\rho = 790\ \mathrm{kg/m^3}$, $g = 9{,}81\ \mathrm{m/s^2}$)`,
+              unit: 'mm',
+              answer: 1.032,
+              solution: p`$R = \dfrac{2\sigma}{h\rho g} = \dfrac{2 \cdot 0{,}022}{0{,}011 \cdot 790 \cdot 9{,}81}\ \mathrm{m} \approx 5{,}16\cdot10^{-4}\ \mathrm{m}$, $d = 2R \approx 1{,}03\ \mathrm{mm}$.`,
+            },
+            {
+              id: 'kap-11',
+              hint: p`Vyjádři ze vzorce pro elevaci povrchové napětí: $\sigma = \dfrac{hR\rho g}{2}$. Nezapomeň, že zadaný je průměr.`,
+              text: p`Kapalina o hustotě 800 kg/m³ vystoupila v kapiláře o vnitřním průměru 0,6 mm do výšky 20 mm. Jaké je její povrchové napětí? ($g = 9{,}81\ \mathrm{m/s^2}$)`,
+              unit: 'N/m',
+              answer: 0.02354,
+              solution: p`$R = 0{,}3\cdot10^{-3}\ \mathrm{m}$, $\sigma = \dfrac{hR\rho g}{2} = \dfrac{0{,}02 \cdot 0{,}3\cdot10^{-3} \cdot 800 \cdot 9{,}81}{2}\ \mathrm{N/m} \approx 0{,}0235\ \mathrm{N/m}$.`,
+            },
+          ],
+        },
+        {
+          diagram: 'expansion',
+          title: 'Teplotní objemová roztažnost kapalin',
+          body: p`
+<p>Když kapalinu zahřeješ, molekuly kmitají víc a „odstrkují se“ dál od sebe. Kapalina <mark>zvětší objem</mark>. Na tom stojí obyčejný lihový nebo rtuťový teploměr.</p>
+
+<div class="box formula" data-name="Objemová roztažnost">
+$$V = V_1(1 + \beta\,\Delta t) \qquad\qquad \Delta V = \beta V_1 \Delta t$$
+<ul class="legend">
+  <li>$V_1$ – objem při počáteční teplotě [m³ nebo l]</li>
+  <li>$\Delta t$ – změna teploty [°C nebo K, je to totéž]</li>
+  <li>$\beta$ – součinitel teplotní objemové roztažnosti [K⁻¹]</li>
+  <li>voda (20 °C): $2{,}1\cdot10^{-4}\ \mathrm{K^{-1}}$; rtuť: $1{,}8\cdot10^{-4}\ \mathrm{K^{-1}}$; líh, benzin: asi $1{,}1\cdot10^{-3}\ \mathrm{K^{-1}}$</li>
+</ul>
+</div>
+
+<p>Hmotnost se zahřátím nemění, objem roste, takže <b>hustota klesá</b>:</p>
+
+<div class="box formula" data-name="Hustota po zahřátí">
+$$\rho \approx \rho_1(1 - \beta\,\Delta t)$$
+<ul class="legend">
+  <li>$\rho_1$ – hustota při počáteční teplotě [kg/m³]</li>
+  <li>Přibližný vztah, platí pro $\beta\,\Delta t \ll 1$ (u kapalin vždy).</li>
+</ul>
+</div>
+
+<div class="box analogy">
+<p>Kapaliny se roztahují asi <b>10× až 100× víc</b> než pevné látky. Proto se láhve ani nádrže nikdy neplní až po okraj: plná nádrž benzinu, která stojí na slunci, by „přetekla“, protože benzin se roztáhne víc než ocelová nádrž.</p>
+</div>
+
+<h3>Anomálie vody</h3>
+<div class="box warn">
+<p>Voda se mezi <b>0 °C a 4 °C</b> chová obráceně: při zahřívání se její objem <mark>zmenšuje</mark>. Největší hustotu má proto při <b>4 °C</b>.</p>
+<p>Důsledek: v zimě klesá ke dnu rybníka nejhustší voda o teplotě 4 °C a chladnější voda zůstává nahoře. Rybník zamrzá <b>od hladiny</b> a led (je lehčí než voda) chrání vodu pod sebou. Ryby tak přežijí zimu.</p>
+</div>
+
+<div class="box tip">
+<p>Vzorce pro roztažnost počítají s <b>rozdílem</b> teplot, takže tady nemusíš převádět na kelviny: změna o 1 °C je stejná jako změna o 1 K.</p>
+</div>`,
+          problems: [
+            {
+              id: 'kap-12',
+              hint: p`Teplota vzrostla o 20 °C. Použij $V = V_1(1 + \beta\,\Delta t)$, objem nech v litrech.`,
+              text: p`Sud obsahuje 200 l petroleje o teplotě 10 °C. Jaký objem bude mít petrolej při 30 °C? ($\beta = 1{,}0\cdot10^{-3}\ \mathrm{K^{-1}}$)`,
+              unit: 'l',
+              answer: 204,
+              solution: p`$V = V_1(1 + \beta\,\Delta t) = 200 \cdot (1 + 1{,}0\cdot10^{-3} \cdot 20)\ \mathrm{l} = 200 \cdot 1{,}02\ \mathrm{l} = 204\ \mathrm{l}$.`,
+            },
+            {
+              id: 'kap-13',
+              hint: p`Vyteče právě tolik, o kolik se benzin roztáhne: $\Delta V = \beta V_1 \Delta t$.`,
+              text: p`Nádrž auta je při 10 °C po okraj naplněna 50 l benzinu. Kolik benzinu vyteče, když se ohřeje na 35 °C? Roztažnost nádrže zanedbej. ($\beta = 1{,}0\cdot10^{-3}\ \mathrm{K^{-1}}$)`,
+              unit: 'l',
+              answer: 1.25,
+              solution: p`$\Delta V = \beta V_1 \Delta t = 1{,}0\cdot10^{-3} \cdot 50 \cdot 25\ \mathrm{l} = 1{,}25\ \mathrm{l}$.`,
+            },
+            {
+              id: 'kap-14',
+              hint: p`Hustota se při zahřátí zmenší: $\rho \approx \rho_1(1 - \beta\,\Delta t)$.`,
+              text: p`Rtuť má při 0 °C hustotu 13 600 kg/m³. Jaká je její hustota při 100 °C? ($\beta = 1{,}8\cdot10^{-4}\ \mathrm{K^{-1}}$)`,
+              unit: 'kg/m³',
+              answer: 13355,
+              solution: p`$\rho \approx \rho_1(1 - \beta\,\Delta t) = 13\,600 \cdot (1 - 1{,}8\cdot10^{-4} \cdot 100)\ \mathrm{kg/m^3} = 13\,600 \cdot 0{,}982\ \mathrm{kg/m^3} \approx 13\,355\ \mathrm{kg/m^3}$.`,
+            },
+          ],
+        },
+      ],
+    },
   ],
 };
