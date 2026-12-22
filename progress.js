@@ -32,6 +32,7 @@ function useLocal() {
 }
 
 export function recordAnswer(id, state) {
+  if (progress[id] === 'ok') return; // solved stays solved; a later wrong attempt only gets feedback
   progress[id] = state;
   save(id);
 }

@@ -212,14 +212,17 @@ function reference(item) {
 
 function problem(p) {
   const previous = ['ok', 'fail'].includes(progress[p.id]) ? progress[p.id] : '';
-  const help = Math.abs(Math.log10(Math.abs(p.answer))) >= 4 ? 'např. 1,5e20' : 'např. 12,5';
+  const sci = Math.abs(Math.log10(Math.abs(p.answer))) >= 4;
+  const help = sci ? 'např. 1,5e20' : 'např. 12,5';
+  // iOS decimal keypad has no minus, "e" or "^", so those answers need the full keyboard.
+  const mode = sci || p.answer < 0 ? 'text' : 'decimal';
   return `<article class="problem panel" data-id="${p.id}" data-state="${previous || ''}">
     <div class="problem-head"><h2>Příklad ${pad(p.number)}</h2>
       <a href="${topic.base}/kapitola/${p.chapter}">${icon('book')}Kapitola ${p.chapter}</a>
     </div>
     <p>${p.text}</p>
     <form>
-      <label><input name="answer" value="${esc(sessionValue(p.id))}" autocomplete="off" spellcheck="false"
+      <label><input name="answer" value="${esc(sessionValue(p.id))}" autocomplete="off" spellcheck="false" inputmode="${mode}"
         placeholder="${help}" aria-label="Odpověď na příklad ${p.number} ${esc(p.unit)}" aria-describedby="result-${p.id}">${esc(p.unit)}</label>
       <button class="button">Zkontrolovat</button>
     </form>
@@ -287,7 +290,7 @@ app.addEventListener('submit', e => {
   saveSessionValue(topic.base, p.chapter);
   recordAnswer(p.id, state);
   if (ok) saveSessionValue(p.id, '');
-  card.dataset.state = state;
+  card.dataset.state = progress[p.id];
   result.textContent = ok ? 'Správně! ✓' : 'To nesedí. Zkus to znovu nebo použij nápovědu.';
   // Keep the checked exercise and its explanation visible even in the retry list.
   document.querySelector('.filter-bar').innerHTML = filterBar();
