@@ -5,6 +5,7 @@ const p = String.raw;
 export default {
   id: 'fyzika',
   name: 'Fyzika',
+  icon: 'atom',
   topics: [
     {
       id: 'molekulova',
@@ -684,7 +685,7 @@ $$h = \frac{2\sigma}{R\rho g}$$
 <p>Když kapalinu zahřeješ, molekuly kmitají víc a „odstrkují se“ dál od sebe. Kapalina <mark>zvětší objem</mark>. Na tom stojí obyčejný lihový nebo rtuťový teploměr.</p>
 
 <div class="box formula" data-name="Objemová roztažnost">
-$$V = V_1(1 + \beta\,\Delta t) \qquad\qquad \Delta V = \beta V_1 \Delta t$$
+$$V = V_1(1 + \beta\,\Delta t)$$ $$\Delta V = \beta V_1 \Delta t$$
 <ul class="legend">
   <li>$V_1$ – objem při počáteční teplotě [m³ nebo l]</li>
   <li>$\Delta t$ – změna teploty [°C nebo K, je to totéž]</li>

@@ -6,7 +6,7 @@ const authEl = document.getElementById('auth');
 export let progress = {};
 export let signedIn = false;
 let save;
-let sessionPrefix;
+let draftPrefix;
 
 function warn(message) {
   notice.textContent = message;
@@ -14,7 +14,7 @@ function warn(message) {
 
 function useLocal() {
   signedIn = false;
-  sessionPrefix = 'skola-session:';
+  draftPrefix = 'skola-draft:';
   progress = {};
   try {
     const data = JSON.parse(localStorage.getItem(localKey));
@@ -26,7 +26,7 @@ function useLocal() {
     try {
       localStorage.setItem(localKey, JSON.stringify(progress));
     } catch {
-      warn('Postup nelze uložit. Změny zůstanou jen do obnovení stránky.');
+      warn('Postup nelze uložit. Změny zůstanou jen do zavření aplikace.');
     }
   };
 }
@@ -37,15 +37,15 @@ export function recordAnswer(id, state) {
   save(id);
 }
 
-export function sessionValue(id) {
-  try { return sessionStorage.getItem(sessionPrefix + id) || ''; }
+export function savedValue(id) {
+  try { return localStorage.getItem(draftPrefix + id) || ''; }
   catch { return ''; }
 }
 
-export function saveSessionValue(id, value) {
+export function saveValue(id, value) {
   try {
-    if (value) sessionStorage.setItem(sessionPrefix + id, value);
-    else sessionStorage.removeItem(sessionPrefix + id);
+    if (value) localStorage.setItem(draftPrefix + id, value);
+    else localStorage.removeItem(draftPrefix + id);
   } catch { /* Private browsing may disable storage. */ }
 }
 
@@ -73,7 +73,7 @@ async function useFirebase(onChange) {
       button.onclick = () => signOut(auth).catch(() => warn('Odhlášení se nezdařilo.'));
       authEl.append(button);
       signedIn = true;
-      sessionPrefix = 'skola-session:' + user.uid + ':';
+      draftPrefix = 'skola-draft:' + user.uid + ':';
       progress = {};
       // Keep attempts made while Firestore is loading. Never merge guest or other accounts.
       save = id => setDoc(ref, { progress: { [id]: progress[id] } }, { merge: true })
@@ -103,7 +103,7 @@ async function useFirebase(onChange) {
 export function initProgress(onChange) {
   useLocal();
   if (FIREBASE_CONFIG) useFirebase(onChange).catch(() =>
-    warn('Přihlášení není dostupné. Postup se ukládá v tomto prohlížeči.'));
+    warn('Přihlášení není dostupné. Postup se ukládá v tomto zařízení.'));
   window.addEventListener('storage', event => {
     if (!signedIn && (event.key === localKey || event.key === null)) {
       useLocal();

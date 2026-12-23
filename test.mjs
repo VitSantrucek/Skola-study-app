@@ -1,7 +1,10 @@
 // Run: node test.mjs
 import assert from 'node:assert/strict';
 import { parseNumber, checkAnswer } from './check.js';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import fyzika from './content/fyzika.js';
+import chemie from './content/chemie.js';
 
 assert.equal(parseNumber('12,5'), 12.5);
 assert.equal(parseNumber('12.5'), 12.5);
@@ -21,7 +24,7 @@ assert.equal(checkAnswer('3,35·10^21', 3.346e22), false);
 assert.equal(checkAnswer('x', 1), null);
 
 // Content sanity: unique ids, numeric answers.
-const ids = fyzika.topics.flatMap(t => t.sections.flatMap(s => s.problems.map(p => {
+const ids = [fyzika, chemie].flatMap(s => s.topics).flatMap(t => t.sections.flatMap(s => s.problems.map(p => {
   assert.ok(Number.isFinite(p.answer) && p.answer !== 0, p.id);
   return p.id;
 })));
@@ -70,4 +73,49 @@ kap.forEach((answer, i) => {
   assert.ok(problem?.hint && problem.solution);
   assert.equal(checkAnswer(String(answer), problem.answer, 0.001), true, problem.id);
 });
-console.log('OK – kontrola odpovědí a fyzikální výpočty pro ' + ids.length + ' příkladů');
+// Chemistry: recompute from the data given in each problem.
+const che = [
+  23-11, 20-2, 0.758*35 + 0.242*37,
+  2*3**2, 15-10, 2+2+6+2+6+1,
+  3.2-0.9, 3*2, 2*2,
+  4*2-1, 5, (7*2-2)/2, 3*2-1,
+  2*1+32+4*16, 0.25*58.5, 100*2*55.8/(2*55.8+3*16), 100*90/(63.5+32+64+90),
+  100*20/200, 0.2*0.5*40, 1*250/12, 100*(200*0.1+300*0.2)/500,
+  (3*2+4)/2, 4/2*18, 50/100*22.4, Math.min(10/2/2, 64/32)*2*18,
+  -394 - 2*286 + 75, 32/16*891, -111-283,
+  (0.8-0.5)/20, 0.4**2/(0.5*2**3), 2**3,
+  -Math.log10(0.01), 14 + Math.log10(0.001), 10**-3.5, 0.1*25/20,
+  3, 6/2, 63.5*2*3600/(2*96500),
+];
+const chemistry = chemie.topics.flatMap(t => t.sections.flatMap(s => s.problems));
+assert.equal(chemistry.length, che.length);
+che.forEach((answer, i) => {
+  const problem = chemistry[i];
+  assert.equal(problem.id, 'che-' + (i+1));
+  assert.ok(problem.hint && problem.solution);
+  assert.equal(checkAnswer(String(answer), problem.answer, 0.001), true, problem.id);
+});
+// The plain average of the isotopes must not pass.
+assert.equal(checkAnswer('36', chemistry[2].answer, chemistry[2].tolerance), false);
+assert.equal(checkAnswer('35,5', chemistry[2].answer, chemistry[2].tolerance), true);
+
+// Every formula compiles, every featured formula exists.
+const katex = createRequire(import.meta.url)('./assets/katex/katex.min.js');
+for (const topic of [fyzika, chemie].flatMap(s => s.topics)) {
+  const bodies = topic.sections.map(s => s.body).join('\n');
+  assert.ok(bodies.includes(`$$${topic.featuredFormula}$$`), topic.id);
+  const texts = [bodies, ...topic.sections.flatMap(s => s.problems.flatMap(p => [p.text, p.hint, p.solution]))];
+  for (const text of texts) for (const [, block, inline] of text.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$]*)\$/g)) {
+    katex.renderToString(block ?? inline, { strict: 'ignore' });
+  }
+}
+
+// The offline list names every file the app ships, and nothing that does not exist.
+const FILES = new Function('self', readFileSync('sw.js', 'utf8') + '\nreturn FILES;')({ addEventListener() {} });
+const shipped = ['', 'content', 'assets', 'assets/fonts', 'assets/katex', 'assets/katex/fonts'].flatMap(dir =>
+  readdirSync('./' + dir).map(name => (dir && dir + '/') + name))
+  .filter(name => /\.(js|css|svg|png|webp|woff2|webmanifest)$/.test(name) && name !== 'sw.js');
+for (const file of FILES) assert.ok(existsSync(file), 'sw.js lists a missing file: ' + file);
+for (const file of shipped) assert.ok(FILES.includes(file), 'sw.js does not list ' + file);
+
+console.log('OK – kontrola odpovědí, výpočtů, vzorců a offline souborů pro ' + ids.length + ' příkladů');
