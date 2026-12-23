@@ -37,7 +37,7 @@ const diagrams = {
     <path d="M16 49l10-14m0 17 13-20m-1 19 11-17M16 37l3-4m29 15 3-5" opacity=".6"/> `,
   // Liquids: molecule inside pulled evenly, molecule at the surface pulled inwards.
   surface: `<path d="M4 22c9-3 18 3 28 0s19-3 28 0" stroke-width="2"/>
-    <circle cx="32" cy="23" r="3" fill="currentColor"/><path d="M32 27v10m-3-3 3 3 3-3M28 25l-7 5m10-5" />
+    <circle cx="32" cy="23" r="3" fill="currentColor"/><path d="M32 27v10m-3-3 3 3 3-3M28 25l-7 5m15-5 7 5" />
     <circle cx="32" cy="46" r="3" fill="currentColor"/><path d="M32 42v-6m0 14v6m-4-10h-6m14 0h6" opacity=".6"/>`,
   drop: `<path d="M32 6C24 20 14 30 14 41a18 18 0 0 0 36 0C50 30 40 20 32 6Z"/>
     <path d="M32 50v-8m-5 3 5-5 5 5M22 37l6 3m14-3-6 3" opacity=".6"/>`,

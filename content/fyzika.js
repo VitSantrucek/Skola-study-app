@@ -128,7 +128,7 @@ $$n = \frac{N}{N_A} \qquad\qquad M_m = \frac{m}{n}$$
 </div>
 
 <h3>Co je vlastně teplota?</h3>
-<p>Teplota ideálního plynu souvisí s <mark>průměrnou kinetickou energií posuvného pohybu molekul</mark>. Čím je plyn teplejší, tím rychleji molekuly lítají a tím větší mají kinetickou energii. Když by se pohyb (podle klasické fyziky) úplně zastavil, je to nejnižší možná teplota – <b>absolutní nula</b>. Odtud začíná <b>termodynamická teplota</b> v kelvinech.</p>
+<p>Teplota ideálního plynu souvisí s <mark>průměrnou kinetickou energií posuvného pohybu molekul</mark>. Čím je plyn teplejší, tím rychleji molekuly lítají a tím větší mají kinetickou energii. Kdyby se pohyb (podle klasické fyziky) úplně zastavil, byla by to nejnižší možná teplota – <b>absolutní nula</b>. Odtud začíná <b>termodynamická teplota</b> v kelvinech.</p>
 
 <div class="box formula" data-name="Termodynamická teplota">
 $$T = t + 273{,}15$$
@@ -147,7 +147,7 @@ $$\bar E_k = \frac{3}{2}\,kT$$
 </ul>
 </div>
 
-<p>Důležité: energie závisí <mark>jen na teplotě</mark>, ne na druhu plynu. Při stejné teplotě má molekula vodíku i kyslíku stejnou průměrnou energii.</p>
+<p>Důležité: tato energie závisí <mark>jen na teplotě</mark>, ne na druhu plynu. Při stejné teplotě má molekula vodíku i kyslíku stejnou průměrnou energii.</p>
 
 <div class="box analogy">
 <p>Pingpongový a bowlingový míček se stejnou energií: pingpongový (lehký vodík) musí letět mnohem rychleji než bowlingový (těžký kyslík). Proto mají <b>lehké molekuly při stejné teplotě větší rychlost</b>.</p>
@@ -184,7 +184,7 @@ $$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
 </div>
 
 <div class="box sum">
-<p><b>Shrnutí:</b> střední energie posuvného pohybu molekul je přímo úměrná teplotě ($\bar E_k = \frac32 kT$). Při stejné teplotě mají všechny plyny stejnou energii molekul, ale lehčí molekuly jsou rychlejší. Tlak = nárazy molekul na stěny.</p>
+<p><b>Shrnutí:</b> střední energie posuvného pohybu molekul je přímo úměrná teplotě ($\bar E_k = \frac32 kT$). Při stejné teplotě mají tuto energii všechny plyny stejnou, ale lehčí molekuly jsou rychlejší. Tlak = nárazy molekul na stěny.</p>
 </div>`,
           problems: [
             {
@@ -701,7 +701,7 @@ $$V = V_1(1 + \beta\,\Delta t)$$ $$\Delta V = \beta V_1 \Delta t$$
 $$\rho \approx \rho_1(1 - \beta\,\Delta t)$$
 <ul class="legend">
   <li>$\rho_1$ – hustota při počáteční teplotě [kg/m³]</li>
-  <li>Přibližný vztah, platí pro $\beta\,\Delta t \ll 1$ (u kapalin vždy).</li>
+  <li>Přibližný vztah, platí pro $\beta\,\Delta t \ll 1$ (u kapalin při běžných změnách teploty).</li>
 </ul>
 </div>
 
