@@ -1,6 +1,8 @@
 // Line icons share the same stroke and inherit the surrounding text color.
 const paths = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  home: '<path d="m3 11 9-8 9 8M5.5 9v11.5h13V9M10 20.5V14h4v6.5"/>',
+  flask: '<path d="M9 3h6m-5 0v6.5L4.4 18.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3M7.5 15h9"/>',
   pen: '<path d="m15 5 4 4M4 20l4.5-1L21 6.5a2.8 2.8 0 0 0-4-4L4.5 15 4 20Zm9 0h8"/>',
   sigma: '<path d="M19 7V4H5l8 8-8 8h14v-3"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
@@ -20,7 +22,7 @@ const paths = {
 
 export const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
 
-// Miniature diagrams for the four parts of molecular physics.
+// Miniature diagrams, one per chapter.
 const diagrams = {
   atom: `<g transform="rotate(15 32 32)">
     ${[0,60,120].map(a => `<g transform="rotate(${a} 32 32)"><ellipse cx="32" cy="32" rx="11" ry="28"/><circle cx="32" cy="4" r="2.2" fill="currentColor"/></g>`).join('')}
@@ -44,6 +46,23 @@ const diagrams = {
     <path d="M22 22a3 3 0 0 0 6 0M36 34a4 4 0 0 0 8 0" stroke-width="2"/>`,
   expansion: `<path d="M27 8a5 5 0 0 1 10 0v34a9 9 0 1 1-10 0Z"/><circle cx="32" cy="49" r="5" fill="currentColor"/>
     <path d="M32 44V20" stroke-width="3"/><path d="M41 14h6m-6 8h4m-4 8h6m-6 8h4" opacity=".6"/>`,
+  // Chemistry.
+  shells: `<circle cx="32" cy="32" r="5" fill="currentColor"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="25" opacity=".6"/>
+    ${[[32,18],[32,46],[57,32],[7,32],[49.7,14.3],[14.3,49.7]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="currentColor"/>`).join('')}`,
+  bond: `<circle cx="22" cy="32" r="16"/><circle cx="42" cy="32" r="16"/><circle cx="32" cy="28" r="2.4" fill="currentColor"/><circle cx="32" cy="36" r="2.4" fill="currentColor"/>
+    <path d="M15 32h6m-3-3v6m25-3h6m-3-3v6" opacity=".6"/>`,
+  oxide: `<circle cx="32" cy="38" r="11"/><circle cx="14" cy="22" r="7"/><circle cx="50" cy="22" r="7"/><path d="m19.5 27 4 3.5m21-3.5-4 3.5" stroke-width="2"/>
+    <path d="M29 38h6m-24-16h6m-3-3v6m33-3h6m-3-3v6" opacity=".6"/>`,
+  scale: `<path d="M32 10v42M20 54h24M12 18h40" stroke-width="2"/><path d="m12 18-7 18h14Zm40 0-7 18h14Z" opacity=".6"/><path d="M5 36a7 6 0 0 0 14 0Zm40 0a7 6 0 0 0 14 0Z" fill="currentColor"/>`,
+  flask: `<path d="M25 7h14M27 7v17L12 50a5 5 0 0 0 4 7h32a5 5 0 0 0 4-7L37 24V7"/><path d="M19 38c5-3 9 3 14 0s8-1 12 0" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="26" cy="47" r="2.4"/><circle cx="36" cy="44" r="1.6"/><circle cx="40" cy="51" r="2"/></g>`,
+  reaction: `<circle cx="11" cy="22" r="5" fill="currentColor"/><circle cx="11" cy="42" r="5"/><path d="M23 32h16m-5-5 5 5-5 5" stroke-width="2"/>
+    <circle cx="51" cy="27" r="5" fill="currentColor"/><circle cx="51" cy="37" r="5"/>`,
+  heat: `<path d="M33 6c3 10 15 16 15 31a16 16 0 0 1-32 0c0-7 4-11 7-15 1 4 3 6 5 7 1-9 1-15 5-23Z"/><path d="M32 53c-5 0-8-3-8-8 0-4 4-7 7-11 2 5 9 6 9 12 0 4-3 7-8 7Z" opacity=".6"/>`,
+  balance: `<path d="M10 25h44m-9-8 9 8M54 39H10m9 8-9-8" stroke-width="2"/><g opacity=".6"><circle cx="22" cy="13" r="3"/><circle cx="42" cy="51" r="3"/></g>`,
+  ph: `<path d="M8 42a24 24 0 0 1 48 0" stroke-width="2"/><path d="M8 42h5m38 0h5M32 18v5M15 25l4 4m30-4-4 4" opacity=".6"/><path d="m32 42 11-13" stroke-width="2"/><circle cx="32" cy="42" r="3.5" fill="currentColor"/>`,
+  redox: `<circle cx="14" cy="36" r="9"/><circle cx="50" cy="36" r="9"/><path d="M18 21c7-10 21-10 28 0m0-7v7h-7" stroke-width="2"/><circle cx="32" cy="13.5" r="3" fill="currentColor"/>
+    <path d="M10 36h8m-4-4v8m32-4h8" opacity=".6"/>`,
 };
 
 export const diagram = name => `<span class="diagram ${name}"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${diagrams[name] || diagrams.atom}</svg></span>`;

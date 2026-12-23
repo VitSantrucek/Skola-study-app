@@ -1,10 +1,11 @@
 import { gasGraph, initGasGraph } from './gas.js';
 import { checkAnswer } from './check.js';
-import { progress, signedIn, recordAnswer, initProgress, sessionValue, saveSessionValue } from './progress.js';
+import { progress, signedIn, recordAnswer, initProgress, savedValue, saveValue } from './progress.js';
 import { icon, diagram } from './icons.js';
 import fyzika from './content/fyzika.js';
+import chemie from './content/chemie.js';
 
-const SUBJECTS = [fyzika];
+const SUBJECTS = [fyzika, chemie];
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
 const theme = document.getElementById('theme');
@@ -17,6 +18,9 @@ const count = (n, one, few, many) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? 
 const exercises = n => count(n, 'příklad', 'příklady', 'příkladů');
 const solved = list => list.filter(p => progress[p.id] === 'ok').length;
 const failed = list => list.filter(p => progress[p.id] === 'fail').length;
+
+// Readable text of notes with formulas: $\mathrm{H_2SO_4}$ becomes H2SO4.
+const plain = s => s.replace(/\\cdot/g, '·').replace(/\}\s*\{/g, '/').replace(/\\[a-z]+/gi, '').replace(/[${}\\_^]/g, '').replace(/\s+/g, ' ').trim();
 
 function math(root) {
   window.renderMathInElement?.(root, {
@@ -39,7 +43,7 @@ function prepare(subject, topic) {
         formulas.push({ title: block.dataset.name || s.title, chapter: i + 1,
           block: j, expression: expressions.join('\\qquad '), html: block.outerHTML });
       }
-      return block.textContent.replace(/\s+/g, ' ').trim();
+      return plain(block.textContent);
     });
     const items = s.problems.map((p, index) => ({ ...p, chapter: i + 1, number: problems.length + index + 1 }));
     problems.push(...items);
@@ -59,11 +63,14 @@ let flashIndex = 0;
 
 function readRoute() {
   const [subjectId, topicId, page, item] = location.hash.replace(/^#\/?/, '').split('/');
-  const next = topics.find(t => t.id === topicId && t.subject.id === subjectId) || topics[0];
+  const found = topics.find(t => t.id === topicId && t.subject.id === subjectId);
+  // Home keeps the last topic, so the other tabs lead back to what was being studied.
+  const next = found || topic || topics.find(t => t.base === savedValue('topic')) || topics[0];
   if (topic !== next) flashIndex = 0;
   topic = next;
+  if (found) saveValue('topic', topic.base);
   chapter = topic.sections.find(s => s.number === Number(item));
-  route = page || 'prehled';
+  route = found ? page || 'prehled' : 'domu';
   if (route === 'kapitola' && !chapter) route = 'prehled';
   return item;
 }
@@ -71,7 +78,8 @@ function readRoute() {
 function navigation() {
   const practice = ['priklady', 'chybne', 'priklad'].includes(route);
   const items = [
-    [topic.base, 'grid', 'Přehled', !practice && route !== 'vzorce'],
+    ['#/', 'home', 'Domů', route === 'domu'],
+    [topic.base, 'book', 'Kapitoly', !practice && !['vzorce', 'domu'].includes(route)],
     [topic.base + '/priklady', 'pen', 'Procvičování', practice],
     [topic.base + '/vzorce', 'sigma', 'Vzorce', route === 'vzorce'],
   ];
@@ -84,7 +92,7 @@ function chapterLink(s) {
   return `<a class="chapter panel" href="${topic.base}/kapitola/${s.number}">
     ${diagram(s.diagram)}
     <span class="chapter-title"><small>Kapitola ${pad(s.number)}</small><strong>${esc(s.title)}</strong></span>
-    <span class="fraction ${done === s.problems.length ? 'complete' : ''}" aria-label="Vyřešeno ${done} ze ${s.problems.length}">
+    <span class="fraction ${done === s.problems.length ? 'complete' : ''}" aria-label="Vyřešeno ${done} z ${s.problems.length}">
       ${done === s.problems.length ? icon('check') : icon('pen')} ${done}/${s.problems.length}
     </span>
     ${icon('right')}
@@ -107,7 +115,7 @@ function stats() {
       </dl>
     </div>
     ${bad ? `<a class="retry" href="${base}/chybne">${icon('rotate')}Zopakovat chybné (${bad})${icon('right')}</a>` : ''}
-    <div class="storage">${icon('device')}${signedIn ? 'Postup v účtu Google' : 'Postup se ukládá v prohlížeči'}</div>
+    <div class="storage">${icon('device')}${signedIn ? 'Postup v účtu Google' : 'Postup se ukládá v tomto zařízení'}</div>
   </section>`;
 }
 
@@ -127,35 +135,70 @@ function flashcard() {
   </section>`;
 }
 
-function overview() {
-  const { sections, base, problems, formulas } = topic;
-  const lastNumber = Number(sessionValue(base));
-  const recent = sections.find(s => s.number === lastNumber);
-  const unfinished = sections.filter(s => solved(s.problems) < s.problems.length);
+// Where to go next in a topic, and how to call it.
+function resume(t) {
+  const lastNumber = Number(savedValue(t.base));
+  const recent = t.sections.find(s => s.number === lastNumber);
+  const unfinished = t.sections.filter(s => solved(s.problems) < s.problems.length);
   const last = unfinished.find(s => s === recent)
     || unfinished.find(s => s.problems.some(p => progress[p.id]))
-    || unfinished[0] || sections[0];
-  const started = recent || problems.some(p => progress[p.id]);
-  const label = solved(problems) === problems.length ? 'Zopakovat učivo' : started ? 'Pokračovat' : 'Začít studovat';
-  const switcher = topics.length > 1 ? `<select aria-label="Vybrat téma" id="topics">${topics.map(t =>
-    `<option value="${t.base}" ${topic === t ? 'selected' : ''}>${esc(t.subject.name)} · ${esc(t.name)}</option>`).join('')}</select>` : '';
+    || unfinished[0] || t.sections[0];
+  const started = recent || t.problems.some(p => progress[p.id]);
+  return { last, url: `${t.base}/kapitola/${last.number}`,
+    label: !unfinished.length ? 'Zopakovat učivo' : started ? 'Pokračovat' : 'Začít studovat' };
+}
+
+function topicLink(t) {
+  const done = solved(t.problems);
+  const total = t.problems.length;
+  return `<a class="chapter panel" href="${t.base}">
+    ${diagram(t.sections[0].diagram)}
+    <span class="chapter-title"><strong>${esc(t.name)}</strong>
+      <span class="counts">${count(t.sections.length, 'kapitola', 'kapitoly', 'kapitol')} · ${exercises(total)}</span>
+      <span class="progress" style="--percent:${100 * done / total}%"></span></span>
+    <span class="fraction ${done === total ? 'complete' : ''}" aria-label="Vyřešeno ${done} z ${total}">${done}/${total}</span>
+    ${icon('right')}
+  </a>`;
+}
+
+function home() {
+  const all = topics.flatMap(t => t.problems);
+  const { last, url, label } = resume(topic);
   return `<section class="hero">
     <div class="wrap">
-      <div class="eyebrow">${icon('atom')}${esc(topic.subject.name)}<i></i>${esc(topic.year)}</div>
-      <h1>${esc(topic.name)}</h1>
-      <div class="metadata">
-        <span>${icon('book')}${count(sections.length, 'kapitola', 'kapitoly', 'kapitol')}</span>
-        <span>${icon('pen')}${exercises(problems.length)}</span>
-        <span>${icon('sigma')}${count(formulas.length, 'vzorec', 'vzorce', 'vzorců')}</span>
-      </div>
+      <div class="eyebrow">${icon(topic.subject.icon)}${esc(topic.name)}</div>
+      <h1>${esc(last.title)}</h1>
+      <div class="metadata"><span>${icon('check')}Vyřešeno ${solved(all)} z ${exercises(all.length)}</span></div>
       <div class="actions">
-        <a class="button" href="${base}/kapitola/${last.number}">${label} ${icon('arrow')}</a>
-        <a class="button secondary" href="${base}/priklady">${icon('pen')}Procvičovat</a>
+        <a class="button" href="${url}">${label} ${icon('arrow')}</a>
+        <a class="button secondary" href="${topic.base}/priklady/${last.number}">${icon('pen')}Procvičovat</a>
       </div>
     </div>
   </section>
+  <div class="wrap subjects">
+    ${SUBJECTS.map(s => `<section class="chapters"><h2>${icon(s.icon)}${esc(s.name)}</h2>
+      ${topics.filter(t => t.subject === s).map(topicLink).join('')}</section>`).join('')}
+  </div>`;
+}
+
+function overview() {
+  const { sections, base, problems, formulas } = topic;
+  const { url, label } = resume(topic);
+  return `<section class="wrap topic-head">
+    <div class="eyebrow">${icon(topic.subject.icon)}${esc(topic.subject.name)}<i></i>${esc(topic.year)}</div>
+    <h1>${esc(topic.name)}</h1>
+    <div class="metadata">
+      <span>${icon('book')}${count(sections.length, 'kapitola', 'kapitoly', 'kapitol')}</span>
+      <span>${icon('pen')}${exercises(problems.length)}</span>
+      <span>${icon('sigma')}${count(formulas.length, 'vzorec', 'vzorce', 'vzorců')}</span>
+    </div>
+    <div class="actions">
+      <a class="button" href="${url}">${label} ${icon('arrow')}</a>
+      <a class="button secondary" href="${base}/priklady">${icon('pen')}Procvičovat</a>
+    </div>
+  </section>
   <div class="wrap dashboard">
-    <section class="chapters">${switcher}<h2>Kapitoly</h2>${sections.map(chapterLink).join('')}</section>
+    <section class="chapters"><h2>Kapitoly</h2>${sections.map(chapterLink).join('')}</section>
     <aside>${stats()}${formulas.length ? flashcard() : ''}</aside>
   </div>`;
 }
@@ -165,7 +208,7 @@ function crumb() {
 }
 
 function contents(page) {
-  return `<nav class="panel contents" aria-label="Kapitoly">
+  return `<nav class="panel contents ${page}" aria-label="Kapitoly">
     <h2>Kapitoly</h2>
     ${topic.sections.map(s => `<a href="${topic.base}/${page}/${s.number}" ${s === chapter ? 'aria-current="page"' : ''}>
       <span>${pad(s.number)}</span>${esc(s.title)}</a>`).join('')}
@@ -175,7 +218,7 @@ function contents(page) {
 
 function lesson() {
   const { base } = topic;
-  saveSessionValue(base, chapter.number);
+  saveValue(base, chapter.number);
   const next = topic.sections[chapter.number];
   return `<div class="wrap reading">
     ${contents('kapitola')}
@@ -222,7 +265,7 @@ function problem(p) {
     </div>
     <p>${p.text}</p>
     <form>
-      <label><input name="answer" value="${esc(sessionValue(p.id))}" autocomplete="off" spellcheck="false" inputmode="${mode}"
+      <label><input name="answer" value="${esc(savedValue(p.id))}" autocomplete="off" spellcheck="false" inputmode="${mode}"
         placeholder="${help}" aria-label="Odpověď na příklad ${p.number} ${esc(p.unit)}" aria-describedby="result-${p.id}">${esc(p.unit)}</label>
       <button class="button">Zkontrolovat</button>
     </form>
@@ -257,7 +300,7 @@ function practice(item) {
   return `<div class="wrap practice">
     ${crumb()}<h1>Procvičování</h1>
     <div class="filter-bar">${filterBar()}</div>
-    <div class="instructions">Piš jen číslo, například 1,5 nebo 3,2e22. Tolerance je ±2 %.</div>
+    <div class="instructions">Piš jen číslo, např. 1,5 nebo 3,2e22 (±2&nbsp;%).</div>
     ${list.length ? list.map(problem).join('') :
       `<p class="panel empty">${route === 'chybne' ? 'Žádné chybné příklady.' : 'Příklad nebyl nalezen.'} <a href="${base}/priklady">Zobrazit všechny příklady</a></p>`}
     ${chapter ? `<div class="actions end"><a href="${base}/kapitola/${chapter.number}">${icon('book')}Zpět k výkladu</a>
@@ -265,10 +308,16 @@ function practice(item) {
   </div>`;
 }
 
+// The next unsolved exercise below this one, or the first one left above it.
+function nextProblem(card) {
+  const open = [...app.querySelectorAll('.problem:not([data-state="ok"])')];
+  return open.find(other => card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) || open[0];
+}
+
 app.addEventListener('input', e => {
   if (e.target.name !== 'answer') return;
   const card = e.target.closest('.problem');
-  saveSessionValue(card.dataset.id, e.target.value);
+  saveValue(card.dataset.id, e.target.value);
   card.querySelector('.result').textContent = '';
   e.target.removeAttribute('aria-invalid');
 });
@@ -278,7 +327,7 @@ app.addEventListener('submit', e => {
   const card = e.target.closest('.problem');
   const p = topic.problems.find(x => x.id === card.dataset.id);
   const input = e.target.elements.answer;
-  const ok = checkAnswer(input.value, p.answer);
+  const ok = checkAnswer(input.value, p.answer, p.tolerance);
   const result = card.querySelector('.result');
   input.setAttribute('aria-invalid', String(!ok));
   if (ok === null) {
@@ -286,26 +335,33 @@ app.addEventListener('submit', e => {
     input.focus();
     return;
   }
+  window.PocketAndroid?.answered(ok); // haptic feedback in the Android app
   const state = ok ? 'ok' : 'fail';
-  saveSessionValue(topic.base, p.chapter);
+  saveValue(topic.base, p.chapter);
   recordAnswer(p.id, state);
-  if (ok) saveSessionValue(p.id, '');
+  if (ok) {
+    saveValue(p.id, '');
+    input.blur(); // closes the on-screen keyboard so the result is visible
+  }
   card.dataset.state = progress[p.id];
   result.textContent = ok ? 'Správně! ✓' : 'To nesedí. Zkus to znovu nebo použij nápovědu.';
   // Keep the checked exercise and its explanation visible even in the retry list.
   document.querySelector('.filter-bar').innerHTML = filterBar();
   if (route === 'chybne' && !failed(topic.problems)) {
     result.innerHTML = `Všechny chyby opraveny! ✓ <a href="${topic.base}">Zpět na přehled</a>`;
+  } else if (ok && nextProblem(card)) {
+    result.insertAdjacentHTML('beforeend', ` <button type="button" class="next">Další příklad ${icon('arrow')}</button>`);
   }
 });
 
 app.addEventListener('change', e => {
-  if (e.target.matches('#topics, #chapter')) location.hash = e.target.value;
+  if (e.target.matches('#chapter')) location.hash = e.target.value;
 });
 
 app.addEventListener('click', e => {
   const step = e.target.closest('[data-step]');
   const flip = e.target.closest('.flip');
+  if (e.target.closest('.next')) nextProblem(e.target.closest('.problem'))?.scrollIntoView({ block: 'start' });
   if (step) {
     const n = topic.cards.length;
     flashIndex = (flashIndex + Number(step.dataset.step) + n) % n;
@@ -321,6 +377,21 @@ app.addEventListener('click', e => {
   }
 });
 
+// Back and forward return to the same scroll position; a new page starts at the top.
+const scrolls = new Map();
+let entry;
+window.addEventListener('scroll', () => scrolls.set(entry, scrollY), { passive: true });
+
+// Swipe through the flashcards.
+let swipeX;
+app.addEventListener('touchstart', e => { swipeX = e.target.closest('.flip') ? e.touches[0].clientX : undefined; }, { passive: true });
+app.addEventListener('touchend', e => {
+  const moved = e.changedTouches[0].clientX - swipeX;
+  if (Math.abs(moved) < 50 || Number.isNaN(moved)) return;
+  e.preventDefault(); // a swipe is not a tap, so do not flip the card
+  app.querySelector(`[data-step="${moved < 0 ? 1 : -1}"]`)?.click();
+});
+
 function render(navigate = false) {
   const item = readRoute();
   navigation();
@@ -330,6 +401,7 @@ function render(navigate = false) {
     case 'priklady':
     case 'chybne':
     case 'priklad': app.innerHTML = practice(item); break;
+    case 'domu': app.innerHTML = home(); break;
     default: app.innerHTML = overview();
   }
   const graph = app.querySelector('[data-gas-graph]');
@@ -338,12 +410,17 @@ function render(navigate = false) {
     initGasGraph(graph);
   }
   math(app);
-  document.title = app.querySelector('h1').textContent + ' · Škola';
+  // On phones the formula filter is a sideways strip; show the selected chapter.
+  const strip = app.querySelector('.contents.vzorce');
+  if (strip) strip.scrollLeft = strip.querySelector('[aria-current]').offsetLeft - strip.offsetLeft - 20;
+  document.title = route === 'domu' ? 'Pocket' : app.querySelector('h1').textContent + ' · Pocket';
+  entry = history.state?.entry;
+  if (!entry) history.replaceState({ entry: entry = Date.now() }, '');
   if (navigate) {
     app.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    window.scrollTo(0, scrolls.get(entry) ?? 0);
   }
-  if (route === 'kapitola') {
+  if (route === 'kapitola' && !scrolls.has(entry)) {
     const block = location.hash.split('/')[5];
     document.getElementById('block-' + block)?.scrollIntoView();
   }
@@ -355,6 +432,7 @@ function updateTheme() {
   theme.title = light ? 'Tmavý režim' : 'Světlý režim';
   theme.setAttribute('aria-label', theme.title);
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+  window.PocketAndroid?.setLight(light); // system bars in the Android app
 }
 theme.onclick = () => {
   const root = document.documentElement;
@@ -364,31 +442,34 @@ theme.onclick = () => {
 };
 
 const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// Built on the first search: chapters, formulas, problems, then notes, so a direct match ranks above a passing mention.
+let searchIndex;
+function buildIndex() {
+  const entry = (t, url, kind, title, text = '') => ({ url: `${t.base}/${url}`, kind: `${kind} · ${t.name}`, title,
+    text: normalize(plain(`${kind} ${title} ${text}`)) });
+  return [
+    ...topics.flatMap(t => t.sections.map(s => ({ ...entry(t, `kapitola/${s.number}`, 'Kapitola ' + s.number, esc(s.title)), chapter: true }))),
+    ...topics.flatMap(t => t.formulas.map((f, i) => entry(t, 'vzorce/f' + i, 'Vzorec', esc(f.title), f.expression))),
+    ...topics.flatMap(t => t.problems.map(p => entry(t, 'priklad/' + p.id, 'Příklad ' + p.number, p.text))),
+    ...topics.flatMap(t => t.sections.flatMap(s => s.blocks.map((block, i) => ({
+      url: `${t.base}/kapitola/${s.number}/${i}`, kind: `Výklad · ${t.name}`, title: esc(s.title), block, text: normalize(block) })))),
+  ];
+}
 function search() {
   const term = normalize(query.value);
-  const { base, sections, problems, formulas } = topic;
-  const links = [];
-  function add(url, kind, title, text = '') {
-    if (!normalize(kind + ' ' + title + ' ' + text).includes(term)) return false;
-    links.push(`<a href="${url}"><small>${kind}</small>${title}</a>`);
-    return true;
-  }
-  const remaining = sections.filter(s => !add(`${base}/kapitola/${s.number}`, 'Kapitola ' + s.number, esc(s.title)));
-  if (term) {
-    for (const [i, f] of formulas.entries()) add(`${base}/vzorce/f${i}`, 'Vzorec', esc(f.title), f.expression);
-    for (const p of problems) add(`${base}/priklad/${p.id}`, 'Příklad ' + p.number, p.text);
-    // A direct match ranks above a passing mention in the notes.
-    for (const s of remaining) {
-      const index = s.blocks.findIndex(text => normalize(text).includes(term));
-      if (index < 0) continue;
-      const text = s.blocks[index];
-      const at = normalize(text).indexOf(term);
-      const excerpt = text.slice(Math.max(0, at - 32), at + term.length + 45).replaceAll('$', '');
-      links.push(`<a href="${base}/kapitola/${s.number}/${index}"><small>Výklad · Kapitola ${s.number}</small>
-        ${esc(s.title)}<span class="excerpt">…${esc(excerpt)}…</span></a>`);
-    }
-  }
-  results.innerHTML = links.join('') || '<p>Nic nenalezeno. Zkus jiné slovo.</p>';
+  searchIndex ??= buildIndex();
+  const seen = new Set(); // one result per chapter
+  const found = searchIndex.filter(e => {
+    if (term ? !e.text.includes(term) : !e.chapter) return false;
+    const page = e.chapter || e.block !== undefined ? e.url.split('/').slice(0, 5).join('/') : e.url;
+    return !seen.has(page) && seen.add(page);
+  }).slice(0, 30);
+  results.innerHTML = found.map(({ url, kind, title, block, text }) => {
+    const at = text.indexOf(term);
+    const excerpt = block === undefined ? '' :
+      `<span class="excerpt">…${esc(block.slice(Math.max(0, at - 32), at + term.length + 45))}…</span>`;
+    return `<a href="${url}"><small>${esc(kind)}</small>${title}${excerpt}</a>`;
+  }).join('') || '<p>Nic nenalezeno. Zkus jiné slovo.</p>';
   results.scrollTop = 0;
   math(results);
 }
@@ -430,3 +511,5 @@ window.addEventListener('hashchange', () => {
 initProgress(render);
 updateTheme();
 render();
+// The Android app already has every file on the device.
+if (!window.PocketAndroid) navigator.serviceWorker?.register('sw.js').catch(() => {});

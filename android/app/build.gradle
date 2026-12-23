@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+// The app is the web app: copy it from the repository root at build time.
+def web = tasks.register('copyWeb', Sync) {
+    from(rootDir.parentFile) {
+        include 'index.html', '*.js', 'style.css', 'content/**', 'assets/**'
+        exclude 'sw.js'
+    }
+    into layout.buildDirectory.dir('generated/web/www')
+}
+tasks.named('preBuild') { dependsOn web }
+
+// Signing key, kept out of git. An update installs over the old version only when signed with the same key.
+def keys = new Properties()
+def keysFile = rootProject.file('keystore.properties')
+if (keysFile.exists()) keysFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'io.github.vitsantrucek.pocket'
+    compileSdk 36
+    defaultConfig {
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName '1.1'
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/web')
+    signingConfigs {
+        if (keysFile.exists()) release {
+            storeFile rootProject.file(keys.storeFile)
+            storePassword keys.password
+            keyAlias 'pocket'
+            keyPassword keys.password
+        }
+    }
+    buildTypes.release.signingConfig signingConfigs.findByName('release') ?: signingConfigs.debug
+}
