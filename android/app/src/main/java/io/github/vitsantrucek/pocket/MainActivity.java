@@ -10,6 +10,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -102,6 +103,13 @@ public final class MainActivity extends Activity {
 
     /** Serves every request from the APK. Nothing goes to the network. */
     private final class LocalFiles extends WebViewClient {
+        /** The system may kill the page's process to free memory. Start again instead of crashing; progress is saved. */
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            recreate();
+            return true;
+        }
+
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();
