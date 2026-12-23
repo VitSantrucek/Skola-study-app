@@ -1,6 +1,6 @@
 // Run: node test.mjs
 import assert from 'node:assert/strict';
-import { parseNumber, checkAnswer } from './check.js';
+import { parseNumber, checkAnswer, plain } from './check.js';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import fyzika from './content/fyzika.js';
@@ -124,6 +124,13 @@ for (const [id, right, wrong] of [
 for (const p of all) for (const [given] of p.text.replace(/\$[^$]*\\to[^$]*\$/g, '').replace(/\\,/g, '').replace(/\{,\}/g, ',').matchAll(/\d+(?:,\d+)?/g)) {
   assert.notEqual(checkAnswer(given, p.answer, p.tolerance), true, p.id + ' accepts the given ' + given);
 }
+
+// Search results show formulas as text. They must not lose a function, a root, an exponent or a thousands space.
+for (const [tex, text] of [
+  ['$F = 96\\,500\\ \\mathrm{C/mol}$', 'F = 96 500 C/mol'], ['$\\mathrm{pH} = -\\log c(\\mathrm{H_3O^+})$', 'pH = -log c(H3O⁺)'],
+  ['$k = 1{,}38\\cdot10^{-23}\\ \\mathrm{J/K}$', 'k = 1,38·10⁻²³ J/K'], ['$$v_k = \\sqrt{\\frac{3RT}{M_m}}$$', 'vk = √(3RT/Mm)'],
+  ['$h = \\dfrac{2\\sigma}{R\\rho g}$', 'h = 2σ/(Rρg)'], ['$\\bar E_k = \\frac32 kT$', 'Ek = 3/2 kT'], ['$\\mathrm{H_2SO_4}$', 'H2SO4'],
+]) assert.equal(plain(tex), text);
 
 // Every formula compiles, every featured formula exists.
 const katex = createRequire(import.meta.url)('./assets/katex/katex.min.js');

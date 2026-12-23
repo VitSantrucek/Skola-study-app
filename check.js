@@ -27,3 +27,21 @@ export function checkAnswer(input, answer, tolerance = 0.02, unit = '') {
   if (x === null) return null;
   return Math.abs(x - answer) <= (tolerance + Number.EPSILON) * Math.abs(answer);
 }
+
+const symbols = { cdot: '·', Delta: 'Δ', sigma: 'σ', rho: 'ρ', beta: 'β', pi: 'π', vartheta: 'ϑ', kappa: 'κ', nu: 'ν', sum: '∑',
+  log: 'log ', approx: ' ≈ ', to: ' → ', Rightarrow: ' ⇒ ', rightleftharpoons: ' ⇌ ', ll: ' ≪ ', gg: ' ≫ ', le: ' ≤ ', dots: '…' };
+const group = String.raw`\{((?:[^{}]|\{[^{}]*\})*)\}`;
+const fraction = new RegExp(String.raw`\\[dt]?frac(?:${group}${group}|(\d)(\d))`, 'g');
+const root = new RegExp(String.raw`\\sqrt${group}`, 'g');
+const single = /^(\\?[a-z]+|\d+)(_(\w|\{.*\}))?$/i;
+
+// Readable text of notes with formulas: $\mathrm{H_2SO_4}$ becomes H2SO4 and $\frac{V}{V_m}\cdot10^{-3}$ becomes V/Vm ·10⁻³.
+export const plain = s => s
+  .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, '$1')
+  .replace(fraction, (_, a, b, c, d) => c ? `${c}/${d} ` : `${a}/${single.test(b) ? b : `(${b})`} `)
+  .replace(root, (_, x) => `√(${x.trim()})`)
+  .replace(/\\[ ,]/g, ' ')
+  .replace(/\\([a-z]+) ?/gi, (_, name) => symbols[name] ?? '')
+  .replace(/\^(?:\{([+\-\d]+)\}|([+\-\d]))/g, (_, long, short) =>
+    (long ?? short).replace(/./g, c => ({ '+': '⁺', '-': '⁻' })[c] ?? superscripts[c]))
+  .replace(/[${}\\_]/g, '').replace(/\s+/g, ' ').trim();

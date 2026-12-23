@@ -1,5 +1,5 @@
 import { gasGraph, initGasGraph } from './gas.js';
-import { checkAnswer } from './check.js';
+import { checkAnswer, plain } from './check.js';
 import { progress, signedIn, recordAnswer, initProgress, savedValue, saveValue } from './progress.js';
 import { icon, diagram } from './icons.js';
 import fyzika from './content/fyzika.js';
@@ -18,9 +18,6 @@ const count = (n, one, few, many) => `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? 
 const exercises = n => count(n, 'příklad', 'příklady', 'příkladů');
 const solved = list => list.filter(p => progress[p.id] === 'ok').length;
 const failed = list => list.filter(p => progress[p.id] === 'fail').length;
-
-// Readable text of notes with formulas: $\mathrm{H_2SO_4}$ becomes H2SO4.
-const plain = s => s.replace(/\\cdot/g, '·').replace(/\}\s*\{/g, '/').replace(/\\[a-z]+/gi, '').replace(/[${}\\_^]/g, '').replace(/\s+/g, ' ').trim();
 
 function math(root) {
   window.renderMathInElement?.(root, {
@@ -441,7 +438,8 @@ theme.onclick = () => {
   updateTheme();
 };
 
-const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// Same length as the input, so a match can be cut out of the original text. 10⁻² is found as 10-2.
+const normalize = s => s.replace(/[²³¹⁰-⁻]/g, c => c.normalize('NFKD')).replace(/−/g, '-').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // Built on the first search: chapters, formulas, problems, then notes, so a direct match ranks above a passing mention.
 let searchIndex;
 function buildIndex() {
