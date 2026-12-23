@@ -2,13 +2,8 @@
 <!-- assets/logo.svg, scaled into the safe zone of an adaptive icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="29" android:translateY="28.5" android:scaleX="1.25" android:scaleY="1.25">
-        <path android:strokeColor="#FFC988" android:strokeWidth="2" android:strokeLineCap="round"
-            android:pathData="M20,2V4M9.6,6.6L11,8M30.4,6.6L29,8" />
-        <path android:fillColor="#FFC988" android:pathData="M11,16.5A9,9 0,0 1,29 16.5Z" />
-        <path android:fillColor="#FF9A5A"
-            android:pathData="M7.5,18.5H32.5A2,2 0,0 1,34.5 20.5V27.5C34.5,33 28.5,36 20,38.5C11.5,36 5.5,33 5.5,27.5V20.5A2,2 0,0 1,7.5 18.5Z" />
-        <path android:strokeColor="#5A2408" android:strokeWidth="1.5" android:strokeLineCap="round"
-            android:pathData="M9.7,22.8H12.3M15.7,22.8H18.3M21.7,22.8H24.3M27.7,22.8H30.3" />
+    <group android:translateX="23" android:translateY="25" android:scaleX="0.6" android:scaleY="0.6">
+        <path android:fillColor="#FFF3E4" android:fillType="evenOdd"
+            android:pathData="M34,18H70A10,10 0,0 1,80 28V40C80,55 70,64 55,64H44V76A9,9 0,0 1,26 76V26A8,8 0,0 1,34 18ZM43,34V40C43,46 46.5,49 53.5,49S64,46 64,40V34Z" />
     </group>
 </vector>

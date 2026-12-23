@@ -2,7 +2,7 @@
 <resources>
     <color name="dark">#101012</color>
     <color name="light">#F7F4EF</color>
-    <color name="icon_background">#17171A</color>
+    <color name="icon_background">#FF8F4D</color>
     <style name="Pocket" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/dark</item>
         <item name="android:statusBarColor">@color/dark</item>

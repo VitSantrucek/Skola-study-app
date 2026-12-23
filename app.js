@@ -19,6 +19,9 @@ const exercises = n => count(n, 'příklad', 'příklady', 'příkladů');
 const solved = list => list.filter(p => progress[p.id] === 'ok').length;
 const failed = list => list.filter(p => progress[p.id] === 'fail').length;
 
+// Readable text of notes with formulas: $\mathrm{H_2SO_4}$ becomes H2SO4.
+const plain = s => s.replace(/\\cdot/g, '·').replace(/\}\s*\{/g, '/').replace(/\\[a-z]+/gi, '').replace(/[${}\\_^]/g, '').replace(/\s+/g, ' ').trim();
+
 function math(root) {
   window.renderMathInElement?.(root, {
     delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
@@ -40,7 +43,7 @@ function prepare(subject, topic) {
         formulas.push({ title: block.dataset.name || s.title, chapter: i + 1,
           block: j, expression: expressions.join('\\qquad '), html: block.outerHTML });
       }
-      return block.textContent.replace(/\s+/g, ' ').trim();
+      return plain(block.textContent);
     });
     const items = s.problems.map((p, index) => ({ ...p, chapter: i + 1, number: problems.length + index + 1 }));
     problems.push(...items);
@@ -205,7 +208,7 @@ function crumb() {
 }
 
 function contents(page) {
-  return `<nav class="panel contents" aria-label="Kapitoly">
+  return `<nav class="panel contents ${page}" aria-label="Kapitoly">
     <h2>Kapitoly</h2>
     ${topic.sections.map(s => `<a href="${topic.base}/${page}/${s.number}" ${s === chapter ? 'aria-current="page"' : ''}>
       <span>${pad(s.number)}</span>${esc(s.title)}</a>`).join('')}
@@ -297,12 +300,18 @@ function practice(item) {
   return `<div class="wrap practice">
     ${crumb()}<h1>Procvičování</h1>
     <div class="filter-bar">${filterBar()}</div>
-    <div class="instructions">Piš jen číslo, například 1,5 nebo 3,2e22. Tolerance je ±2&nbsp;%.</div>
+    <div class="instructions">Piš jen číslo, např. 1,5 nebo 3,2e22 (±2&nbsp;%).</div>
     ${list.length ? list.map(problem).join('') :
       `<p class="panel empty">${route === 'chybne' ? 'Žádné chybné příklady.' : 'Příklad nebyl nalezen.'} <a href="${base}/priklady">Zobrazit všechny příklady</a></p>`}
     ${chapter ? `<div class="actions end"><a href="${base}/kapitola/${chapter.number}">${icon('book')}Zpět k výkladu</a>
       ${topic.sections[chapter.number] ? `<a href="${base}/kapitola/${chapter.number + 1}">Další kapitola ${icon('arrow')}</a>` : crumb()}</div>` : ''}
   </div>`;
+}
+
+// The next unsolved exercise below this one, or the first one left above it.
+function nextProblem(card) {
+  const open = [...app.querySelectorAll('.problem:not([data-state="ok"])')];
+  return open.find(other => card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) || open[0];
 }
 
 app.addEventListener('input', e => {
@@ -326,6 +335,7 @@ app.addEventListener('submit', e => {
     input.focus();
     return;
   }
+  window.PocketAndroid?.answered(ok); // haptic feedback in the Android app
   const state = ok ? 'ok' : 'fail';
   saveValue(topic.base, p.chapter);
   recordAnswer(p.id, state);
@@ -339,6 +349,8 @@ app.addEventListener('submit', e => {
   document.querySelector('.filter-bar').innerHTML = filterBar();
   if (route === 'chybne' && !failed(topic.problems)) {
     result.innerHTML = `Všechny chyby opraveny! ✓ <a href="${topic.base}">Zpět na přehled</a>`;
+  } else if (ok && nextProblem(card)) {
+    result.insertAdjacentHTML('beforeend', ` <button type="button" class="next">Další příklad ${icon('arrow')}</button>`);
   }
 });
 
@@ -349,6 +361,7 @@ app.addEventListener('change', e => {
 app.addEventListener('click', e => {
   const step = e.target.closest('[data-step]');
   const flip = e.target.closest('.flip');
+  if (e.target.closest('.next')) nextProblem(e.target.closest('.problem'))?.scrollIntoView({ block: 'start' });
   if (step) {
     const n = topic.cards.length;
     flashIndex = (flashIndex + Number(step.dataset.step) + n) % n;
@@ -369,6 +382,16 @@ const scrolls = new Map();
 let entry;
 window.addEventListener('scroll', () => scrolls.set(entry, scrollY), { passive: true });
 
+// Swipe through the flashcards.
+let swipeX;
+app.addEventListener('touchstart', e => { swipeX = e.target.closest('.flip') ? e.touches[0].clientX : undefined; }, { passive: true });
+app.addEventListener('touchend', e => {
+  const moved = e.changedTouches[0].clientX - swipeX;
+  if (Math.abs(moved) < 50 || Number.isNaN(moved)) return;
+  e.preventDefault(); // a swipe is not a tap, so do not flip the card
+  app.querySelector(`[data-step="${moved < 0 ? 1 : -1}"]`)?.click();
+});
+
 function render(navigate = false) {
   const item = readRoute();
   navigation();
@@ -387,6 +410,9 @@ function render(navigate = false) {
     initGasGraph(graph);
   }
   math(app);
+  // On phones the formula filter is a sideways strip; show the selected chapter.
+  const strip = app.querySelector('.contents.vzorce');
+  if (strip) strip.scrollLeft = strip.querySelector('[aria-current]').offsetLeft - strip.offsetLeft - 20;
   document.title = route === 'domu' ? 'Pocket' : app.querySelector('h1').textContent + ' · Pocket';
   entry = history.state?.entry;
   if (!entry) history.replaceState({ entry: entry = Date.now() }, '');
@@ -420,7 +446,7 @@ const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().r
 let searchIndex;
 function buildIndex() {
   const entry = (t, url, kind, title, text = '') => ({ url: `${t.base}/${url}`, kind: `${kind} · ${t.name}`, title,
-    text: normalize(`${kind} ${title} ${text}`) });
+    text: normalize(plain(`${kind} ${title} ${text}`)) });
   return [
     ...topics.flatMap(t => t.sections.map(s => ({ ...entry(t, `kapitola/${s.number}`, 'Kapitola ' + s.number, esc(s.title)), chapter: true }))),
     ...topics.flatMap(t => t.formulas.map((f, i) => entry(t, 'vzorce/f' + i, 'Vzorec', esc(f.title), f.expression))),
@@ -441,7 +467,7 @@ function search() {
   results.innerHTML = found.map(({ url, kind, title, block, text }) => {
     const at = text.indexOf(term);
     const excerpt = block === undefined ? '' :
-      `<span class="excerpt">…${esc(block.slice(Math.max(0, at - 32), at + term.length + 45).replaceAll('$', ''))}…</span>`;
+      `<span class="excerpt">…${esc(block.slice(Math.max(0, at - 32), at + term.length + 45))}…</span>`;
     return `<a href="${url}"><small>${esc(kind)}</small>${title}${excerpt}</a>`;
   }).join('') || '<p>Nic nenalezeno. Zkus jiné slovo.</p>';
   results.scrollTop = 0;

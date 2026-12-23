@@ -6,6 +6,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -60,6 +61,13 @@ public final class MainActivity extends Activity {
     @JavascriptInterface
     public void setLight(boolean light) {
         runOnUiThread(() -> setBars(light));
+    }
+
+    /** Called by app.js after an answer is checked: a short tap for right, a double one for wrong. */
+    @JavascriptInterface
+    public void answered(boolean correct) {
+        runOnUiThread(() -> web.performHapticFeedback(Build.VERSION.SDK_INT < 30 ? HapticFeedbackConstants.VIRTUAL_KEY
+                : correct ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.REJECT));
     }
 
     @SuppressWarnings("deprecation") // The replacements need Android 11; these work on every supported version.
