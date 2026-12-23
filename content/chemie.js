@@ -899,7 +899,7 @@ $$\frac{c_A V_A}{a} = \frac{c_B V_B}{b}$$
 
 <h3>Řada kovů</h3>
 <p>Beketovova řada řadí kovy podle ochoty odevzdat elektrony:</p>
-<p>$\mathrm{K,\ Ca,\ Na,\ Mg,\ Al,\ Zn,\ Fe,\ Sn,\ Pb,\ (H),\ Cu,\ Ag,\ Au}$</p>
+<p><b>K, Ca, Na, Mg, Al, Zn, Fe, Sn, Pb, (H), Cu, Ag, Au</b></p>
 <ul>
   <li>Kov <b>nalevo</b> vytěsní z roztoku soli kov, který stojí <b>napravo</b> od něj. Proto se železný hřebík v roztoku modré skalice pokryje mědí. (K, Ca a Na ale reagují rovnou s vodou.)</li>
   <li>Kovy nalevo od vodíku (<b>neušlechtilé</b>) uvolňují ze zředěných kyselin vodík. Měď, stříbro a zlato to nedokážou.</li>
