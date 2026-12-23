@@ -193,6 +193,7 @@ $$p = \frac{1}{3}\,\frac{N}{V}\,m_0\,v_k^2$$
               text: p`Převeď teplotu $-73\ \mathrm{°C}$ na termodynamickou teplotu.`,
               unit: 'K',
               answer: 200.15,
+              tolerance: 0.001,
               solution: p`$T = t + 273{,}15 = -73 + 273{,}15 = 200{,}15\ \mathrm{K}$.`,
             },
             {
@@ -724,6 +725,7 @@ $$\rho \approx \rho_1(1 - \beta\,\Delta t)$$
               text: p`Sud obsahuje 200 l petroleje o teplotě 10 °C. Jaký objem bude mít petrolej při 30 °C? ($\beta = 1{,}0\cdot10^{-3}\ \mathrm{K^{-1}}$)`,
               unit: 'l',
               answer: 204,
+              tolerance: 0.003,
               solution: p`$V = V_1(1 + \beta\,\Delta t) = 200 \cdot (1 + 1{,}0\cdot10^{-3} \cdot 20)\ \mathrm{l} = 200 \cdot 1{,}02\ \mathrm{l} = 204\ \mathrm{l}$.`,
             },
             {
@@ -740,6 +742,7 @@ $$\rho \approx \rho_1(1 - \beta\,\Delta t)$$
               text: p`Rtuť má při 0 °C hustotu 13 600 kg/m³. Jaká je její hustota při 100 °C? ($\beta = 1{,}8\cdot10^{-4}\ \mathrm{K^{-1}}$)`,
               unit: 'kg/m³',
               answer: 13355,
+              tolerance: 0.005,
               solution: p`$\rho \approx \rho_1(1 - \beta\,\Delta t) = 13\,600 \cdot (1 - 1{,}8\cdot10^{-4} \cdot 100)\ \mathrm{kg/m^3} = 13\,600 \cdot 0{,}982\ \mathrm{kg/m^3} \approx 13\,355\ \mathrm{kg/m^3}$.`,
             },
           ],

@@ -97,7 +97,7 @@ $$A_r = w_1 A_1 + w_2 A_2 + \dots$$
               text: p`Chlor v přírodě tvoří ze 75,8 % izotop $^{35}\mathrm{Cl}$ a z 24,2 % izotop $^{37}\mathrm{Cl}$. Jaká je jeho průměrná relativní atomová hmotnost? Relativní hmotnosti izotopů ber jako 35 a 37. Výsledek uveď na jedno desetinné místo.`,
               unit: '',
               answer: 35.484,
-              tolerance: 0.003,
+              tolerance: 0.001,
               solution: p`$A_r = 0{,}758 \cdot 35 + 0{,}242 \cdot 37 = 26{,}53 + 8{,}954 \approx 35{,}5$.`,
             },
           ],

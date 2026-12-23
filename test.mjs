@@ -99,6 +99,26 @@ che.forEach((answer, i) => {
 assert.equal(checkAnswer('36', chemistry[2].answer, chemistry[2].tolerance), false);
 assert.equal(checkAnswer('35,5', chemistry[2].answer, chemistry[2].tolerance), true);
 
+// The 2% tolerance must not let through a result that ignores the effect, a slip in a plain conversion, or wrong rounding.
+const all = [fyzika, chemie].flatMap(s => s.topics).flatMap(t => t.sections.flatMap(s => s.problems));
+const judge = (id, text) => {
+  const { answer, tolerance, unit } = all.find(p => p.id === id);
+  return checkAnswer(text, answer, tolerance, unit);
+};
+for (const [id, right, wrong] of [
+  ['mol-5', ['200', '200,15', '200,2'], ['199', '201', '204', '346,15']],
+  ['kap-12', ['204'], ['200', '196', '203', '206']],
+  ['kap-14', ['13 355', '13 360', '13 400'], ['13 600', '13 845', '13 500']],
+  ['che-3', ['35,5', '35,48'], ['35,4', '35,6', '36']],
+]) {
+  for (const text of right) assert.equal(judge(id, text), true, id + ' ' + text);
+  for (const text of wrong) assert.equal(judge(id, text), false, id + ' ' + text);
+}
+// Copying a number from the text is never the right answer (coefficients in a printed equation do not count).
+for (const p of all) for (const [given] of p.text.replace(/\$[^$]*\\to[^$]*\$/g, '').replace(/\\,/g, '').replace(/\{,\}/g, ',').matchAll(/\d+(?:,\d+)?/g)) {
+  assert.notEqual(checkAnswer(given, p.answer, p.tolerance), true, p.id + ' accepts the given ' + given);
+}
+
 // Every formula compiles, every featured formula exists.
 const katex = createRequire(import.meta.url)('./assets/katex/katex.min.js');
 for (const topic of [fyzika, chemie].flatMap(s => s.topics)) {
