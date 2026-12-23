@@ -35,8 +35,9 @@ for (const [text, expected] of [
   ['  3,35 × 10²² ', 3.35e22], ['−1,5 ⋅ 10⁻²⁶', -1.5e-26],
   ['10^3', 1000], ['10⁻³', 0.001], ['-10^3', -1000], ['1 E − 5', 1e-5],
   ['1\u202f234\u00a0567,89', 1234567.89], ['+,5', 0.5],
+  ['3,35.10^22', 3.35e22], ['3 . 10^22', 3e22], ['7,3·10^(-26)', 7.3e-26], ['– 891', -891], ['- 1,5', -1.5],
 ]) assert.equal(parseNumber(text), expected, text);
-for (const text of ['4 2', '19 20', '2e', '1e309', '1,3 kg', '10^', '2*10', 'Infinity']) {
+for (const text of ['4 2', '19 20', '2e', '1e309', '1,3 kg', '10^', '2*10', '3,10^22', 'Infinity']) {
   assert.equal(checkAnswer(text, 1), null, text);
 }
 assert.equal(checkAnswer('0,98', 1), true);
@@ -44,6 +45,11 @@ assert.equal(checkAnswer('1,02', 1), true);
 assert.equal(checkAnswer('1,02001', 1), false);
 assert.equal(checkAnswer('0', 5.65e-21), false);
 assert.equal(checkAnswer('-102', -100), true);
+// The shown unit may follow the number; a different unit is not judged at all.
+for (const [text, unit, result] of [
+  ['499 kPa', 'kPa', true], ['499kPa', 'kPa', true], ['4,99·10^2 kPa', 'kPa', true], ['300 kPa', 'kPa', false],
+  ['499 Pa', 'kPa', null], ['499 kPa', 'Pa', null], ['499 mm', 'm', null], ['kPa', 'kPa', null], ['499', '', true],
+]) assert.equal(checkAnswer(text, 499, undefined, unit), result, text + ' | ' + unit);
 
 // Recompute the expected results from the given physical constants in problem order.
 const k = 1.38e-23, R = 8.31, NA = 6.022e23;

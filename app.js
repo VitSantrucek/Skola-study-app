@@ -300,7 +300,7 @@ function practice(item) {
   return `<div class="wrap practice">
     ${crumb()}<h1>Procvičování</h1>
     <div class="filter-bar">${filterBar()}</div>
-    <div class="instructions">Piš jen číslo, např. 1,5 nebo 3,2e22 (±2&nbsp;%).</div>
+    <div class="instructions">Piš jen číslo, např. 1,5 nebo 3,2e22 (většinou ±2&nbsp;%).</div>
     ${list.length ? list.map(problem).join('') :
       `<p class="panel empty">${route === 'chybne' ? 'Žádné chybné příklady.' : 'Příklad nebyl nalezen.'} <a href="${base}/priklady">Zobrazit všechny příklady</a></p>`}
     ${chapter ? `<div class="actions end"><a href="${base}/kapitola/${chapter.number}">${icon('book')}Zpět k výkladu</a>
@@ -327,7 +327,7 @@ app.addEventListener('submit', e => {
   const card = e.target.closest('.problem');
   const p = topic.problems.find(x => x.id === card.dataset.id);
   const input = e.target.elements.answer;
-  const ok = checkAnswer(input.value, p.answer, p.tolerance);
+  const ok = checkAnswer(input.value, p.answer, p.tolerance, p.unit);
   const result = card.querySelector('.result');
   input.setAttribute('aria-invalid', String(!ok));
   if (ok === null) {

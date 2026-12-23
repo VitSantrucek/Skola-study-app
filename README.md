@@ -40,7 +40,7 @@ Otevři [localhost:3000](http://localhost:3000/). Není potřeba sestavení ani 
 - **Domů** ukazuje předměty a jejich témata. Tlačítko Pokračovat tě vrátí k rozpracované kapitole.
 - **Kapitoly** ukazují obsah a výsledky zvoleného tématu. Kartičku se vzorcem otočíš kliknutím.
 - **Výklad** propojuje pojmy, analogie, vzorce a příklady. Ve čtvrté kapitole molekulové fyziky můžeš měnit objem nebo teplotu a sledovat graf děje v ideálním plynu.
-- **Procvičování** nabízí všechny příklady, jednotlivé kapitoly i opakování chybných příkladů. Každý příklad má samostatnou nápovědu a řešení. Zadej číslo v uvedené jednotce. Funguje například `12,5`, `101 325`, `3.35e22`, `3,35·10^22` nebo `3,35 × 10²²`. Tolerance je ±2 %, pokud zadání nežádá přesnější výsledek. Neplatný zápis se nepočítá jako pokus.
+- **Procvičování** nabízí všechny příklady, jednotlivé kapitoly i opakování chybných příkladů. Každý příklad má samostatnou nápovědu a řešení. Zadej číslo v uvedené jednotce. Funguje například `12,5`, `101 325`, `3.35e22`, `3,35·10^22`, `3,35.10^22` nebo `3,35 × 10²²`. Uvedenou jednotku můžeš za číslo připsat. Tolerance je ±2 %, přísnější je tam, kde by jinak prošel i chybný výsledek. Neplatný zápis se nepočítá jako pokus.
 - **Vzorce** obsahují vysvětlivky a odkazy na odpovídající části výkladu.
 - **Hledání** otevři lupou nebo přes Ctrl+K (na Macu ⌘K). Prohledává všechny předměty a funguje i bez diakritiky. Enter otevře první výsledek a Esc hledání zavře.
 
